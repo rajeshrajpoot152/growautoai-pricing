@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow, noarchive" />
     <meta name="googlebot" content="noindex, nofollow" />
-    <title>Social Media (SMM) &amp; Paid Ads Pricing — GrowAutoAi</title>
+    <title>Social Media (SMO/SMM) &amp; Paid Ads Pricing — GrowAutoAi</title>
     <link rel="stylesheet" href="styles.css" />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <style type="text/tailwindcss">
@@ -16,400 +16,174 @@
         --color-accent: #43b02a;
       }
     </style>
+    <script src="layout.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js" defer></script>
     <script src="pdf-generator.js" defer></script>
     <script src="script.js" defer></script>
   </head>
   <body class="bg-slate-50 text-slate-900 antialiased">
-    <div data-client-banner class="hidden bg-brand text-white text-xs sm:text-sm py-2 px-4 text-center font-medium">
-      Estimate Prepared for <span data-client-name class="font-bold underline decoration-white/60">Client</span> ·
-      <span data-tax-note class="opacity-90">India Estimated Pricing (INR · +18% GST applicable)</span>
-    </div>
-
-    <div class="hidden print:flex items-center justify-between border-b border-slate-300 pb-4 mb-6 px-4 pt-4">
-      <img src="logo.webp" alt="GrowAutoAi" class="h-9 w-auto" />
-      <div class="text-right text-xs text-slate-600">
-        <div class="font-bold text-slate-900 text-sm">Social Media (SMM) &amp; Paid Ads Monthly Pricing*</div>
-        <div>Main Website: https://growautoai.com/ · <span data-tax-note>India Estimated Pricing (INR · +18% GST)</span></div>
-      </div>
-    </div>
-
-    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 print:hidden">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center justify-between h-14 lg:h-16 gap-3">
-          <a href="index.html" class="flex items-center shrink-0">
-            <img src="logo.webp" alt="GrowAutoAi" class="h-7 sm:h-8 w-auto object-contain" />
-          </a>
-
-          <nav aria-label="Price Pages Navigation" class="hidden lg:flex items-center gap-0.5 xl:gap-1 whitespace-nowrap">
-            <a href="index.html" class="px-2.5 py-1.5 rounded-lg text-[13px] font-medium text-slate-600 hover:bg-slate-100 transition whitespace-nowrap">All Prices</a>
-            <a href="starter-packs.html" class="px-2.5 py-1.5 rounded-lg text-[13px] font-semibold text-emerald-700 hover:bg-emerald-50 transition whitespace-nowrap">Start Small</a>
-            <a href="web-pricing.html" class="px-2.5 py-1.5 rounded-lg text-[13px] font-medium text-slate-600 hover:bg-slate-100 transition whitespace-nowrap">Websites</a>
-            <a href="ai-pricing.html" class="px-2.5 py-1.5 rounded-lg text-[13px] font-medium text-slate-600 hover:bg-slate-100 transition whitespace-nowrap">AI &amp; Bots</a>
-            <a href="marketing-pricing.html" class="px-2.5 py-1.5 rounded-lg text-[13px] font-semibold bg-brand-soft text-brand whitespace-nowrap">Social &amp; Ads</a>
-            <a href="seo-pricing.html" class="px-2.5 py-1.5 rounded-lg text-[13px] font-medium text-slate-600 hover:bg-slate-100 transition whitespace-nowrap">Google &amp; SEO</a>
-            <a href="addons-pricing.html" class="px-2.5 py-1.5 rounded-lg text-[13px] font-medium text-slate-600 hover:bg-slate-100 transition whitespace-nowrap">Add-Ons</a>
-          </nav>
-
-          <div class="flex items-center gap-2 shrink-0">
-            <div class="inline-flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200 whitespace-nowrap" role="group" aria-label="Currency Toggle">
-              <button type="button" data-currency-btn="inr" class="px-2.5 py-1 rounded-md text-xs font-semibold transition cursor-pointer whitespace-nowrap">INR ₹</button>
-              <button type="button" data-currency-btn="usd" class="px-2.5 py-1 rounded-md text-xs font-semibold transition cursor-pointer whitespace-nowrap">USD $</button>
-            </div>
-            <button type="button" data-copy-current-link aria-label="Copy Page Link" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-200 bg-white text-slate-700 hover:border-brand hover:text-brand transition cursor-pointer">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
-              </svg>
-            </button>
-            <a href="https://growautoai.com/" target="_blank" rel="noopener" class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand text-white text-xs font-semibold hover:bg-brand-dark transition whitespace-nowrap">
-              <span>Main Site</span>
-              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H18m0 0v4.5M18 6l-7.5 7.5M10.5 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4.5"/>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-    </header>
-
-    <div class="bg-white border-b border-slate-200 print:hidden">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-4 text-xs">
-        <div class="hidden md:flex items-center gap-2 text-slate-500 whitespace-nowrap">
-          <a href="index.html" class="hover:text-brand">All Prices</a>
-          <span>/</span>
-          <span class="font-semibold text-slate-800">Social Media &amp; Paid Ads</span>
-        </div>
-        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar whitespace-nowrap w-full md:w-auto">
-          <a href="#micro-smm" class="px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-800 font-medium shrink-0" data-inr="Small Packs (₹5,999+*)" data-usd="Small Packs ($149+*)">Small Packs (₹5,999+*)</a>
-          <a href="#smm" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-brand-soft hover:text-brand font-medium shrink-0">Social Media (SMM)</a>
-          <a href="#meta-ads" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-brand-soft hover:text-brand font-medium shrink-0">Meta Ads</a>
-          <a href="#google-ads" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-brand-soft hover:text-brand font-medium shrink-0">Google Ads (PPC)</a>
-          <a href="#bundle-rule" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-brand-soft hover:text-brand font-medium shrink-0">10% Bundle Offer</a>
-        </div>
-      </div>
-    </div>
+    <script>
+      GrowLayout.renderTopShell({
+        active: "marketing-pricing.html",
+        printTitle: "Social Media (SMO / SMM) & Paid Ads Packages*",
+        breadcrumb: [
+          { href: "index.html", label: "All Prices" },
+          { label: "Social & Ads" }
+        ],
+        chips: [
+          { href: "#smo-plans", label: "Weekly / Monthly SMO", accent: true },
+          { href: "#growth-smm", label: "Growth & DM Retainers" },
+          { href: "#paid-ads", label: "Meta & Google Ads" }
+        ]
+      });
+    </script>
 
     <main>
       <section class="bg-white border-b border-slate-200 py-8 sm:py-12">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <span class="inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold uppercase tracking-wider mb-3">Monthly Marketing Retainers</span>
-          <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Social Media (SMM), Meta Ads &amp; Google PPC Pricing</h1>
-          <p class="mt-2 text-slate-600 text-sm sm:text-base">Start small at <span data-inr="₹5,999/mo*" data-usd="$149/mo*">₹5,999/mo*</span> or scale with Growth &amp; Enterprise retainers. Paid ad spend is separate &amp; paid directly to Meta / Google.</p>
+          <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-wider mb-3">Core Specialty #2 · Weekly &amp; Monthly Plans</span>
+          <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Social Media Marketing (SMO/SMM) &amp; Paid Ads</h1>
+          <p class="mt-2 text-slate-600 text-sm sm:text-base">Clear weekly posting count, monthly reels, stories &amp; reports. Tap <strong>View Package Page</strong> to see the full platform-by-platform table.</p>
           <p data-tax-note class="mt-2 text-xs font-semibold text-brand">India Estimated Pricing (INR · +18% GST applicable)</p>
 
           <div class="mt-5 flex flex-wrap justify-center gap-2.5 print:hidden">
-            <button type="button" data-download-page-pdf class="px-4 py-2 rounded-xl bg-brand text-white text-xs font-bold hover:bg-brand-dark transition cursor-pointer inline-flex items-center gap-1.5">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>
-              </svg>
-              <span>Download All Social &amp; Ads PDF</span>
-            </button>
-            <button type="button" data-copy-current-link class="px-4 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-700 hover:border-brand hover:text-brand cursor-pointer">Copy Page Link</button>
-          </div>
-
-          <div class="mt-5 max-w-2xl mx-auto rounded-xl bg-amber-50/80 border border-amber-200 px-4 py-2.5 text-left text-xs text-slate-700">
-            <strong class="text-slate-900">* Estimated Prices Only:</strong> Every plan below is an indicative estimate—not a fixed rate. Tap <strong>↓ PDF</strong> on any individual package (or section) to download a client-ready PDF with our logo.
+            <button type="button" data-download-page-pdf class="px-4 py-2 rounded-xl bg-brand text-white text-xs font-bold hover:bg-brand-dark transition cursor-pointer">↓ Download All Social &amp; Ads PDF</button>
+            <button type="button" data-copy-current-link class="px-4 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-700 hover:border-brand cursor-pointer">Copy Page Link</button>
           </div>
         </div>
       </section>
 
       <section class="py-8 sm:py-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          <!-- Small Business Entry Marketing Plans -->
-          <div id="micro-smm" data-pdf-section class="scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <!-- Weekly / Monthly SMO Plans -->
+          <div id="smo-plans" data-pdf-section class="scroll-mt-20">
             <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
               <div>
-                <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Small Business Entry Monthly Plans</h2>
-                <p class="text-sm text-slate-600">Budget-friendly monthly plans for local brands, shops &amp; solo founders.</p>
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900">1. Organic Social Media Plans (Weekly Posts + Reels + Reports)</h2>
+                <p class="text-sm text-slate-600">No paid ad spend included in organic SMO plans. Custom packages available anytime.</p>
               </div>
-              <div class="flex items-center gap-2 print:hidden">
-                <button type="button" data-download-section-pdf data-section-title="Small Business Entry Social Media Plans" class="px-3 py-1.5 rounded-lg bg-brand text-white text-xs font-semibold hover:bg-brand-dark cursor-pointer">↓ Section PDF</button>
-                <button type="button" data-share-hash="#micro-smm" class="px-3 py-1.5 rounded-lg border border-emerald-300 bg-white text-xs font-semibold text-emerald-800 cursor-pointer">Copy Link</button>
-              </div>
+              <button type="button" data-download-section-pdf data-section-title="Organic Social Media (SMO) Packages" class="px-3.5 py-1.5 rounded-lg bg-brand text-white text-xs font-semibold cursor-pointer print:hidden">↓ Section PDF</button>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <article id="smm-silver-card" data-package-card data-pkg-category="Social Media · Entry Plan" data-pkg-title="SMM Silver Package" data-pkg-timeline="Monthly Retainer" class="scroll-mt-20 bg-emerald-50/50 rounded-2xl border border-emerald-200 p-6 flex flex-col">
-                <span class="text-xs font-bold uppercase text-emerald-800">Entry Social Media</span>
-                <h3 class="text-lg font-bold text-slate-900 mt-1">SMM Silver Package</h3>
-                <div class="my-2">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <!-- Starter SMO -->
+              <article id="smo-starter-box" data-package-card data-pkg-category="Social Media · Starter" data-pkg-title="SMO Starter (₹3k) & SMM Silver (₹5,999)" data-pkg-timeline="Monthly Retainer" class="bg-emerald-50/50 rounded-2xl border border-emerald-200 p-6 flex flex-col">
+                <span class="text-xs font-bold uppercase text-emerald-800">2 Platforms · FB &amp; Instagram</span>
+                <h3 class="text-xl font-bold text-slate-900 mt-1">SMO Starter &amp; SMM Silver</h3>
+                <div class="my-3">
                   <div class="text-[11px] font-medium text-emerald-700">Estimated Price*</div>
-                  <div data-pkg-price data-inr="₹5,999* / mo" data-usd="$149* / mo" class="text-2xl font-extrabold text-emerald-800">₹5,999* / mo</div>
+                  <div data-pkg-price data-inr="₹3,000* / ₹5,999* mo" data-usd="$75* / $149* mo" class="text-2xl font-extrabold text-emerald-800">₹3,000* / ₹5,999* mo</div>
                 </div>
-                <p class="text-sm text-slate-700 mb-3">Facebook &amp; Instagram management, <strong>12 static posts + 2 Reels/month</strong>, captions, hashtags, engagement &amp; monthly report.</p>
-                <ul class="text-xs text-slate-700 space-y-1.5 flex-grow mb-4">
-                  <li>✓ 2 platforms (Instagram &amp; Facebook)</li>
-                  <li>✓ 12 branded posts + 2 short Reels per month</li>
-                  <li>✓ Captions, hashtags, posting &amp; monthly report</li>
+                <ul class="text-xs text-slate-700 space-y-1.5 flex-grow mb-5">
+                  <li>✓ <strong>Starter (₹3,000*):</strong> 1 post/wk each on FB &amp; IG + 2 stories/mo</li>
+                  <li>✓ <strong>Silver (₹5,999*):</strong> 12 posts + 2 Reels/mo on FB &amp; IG</li>
+                  <li>✓ Monthly performance report + WhatsApp support</li>
                 </ul>
                 <div class="pt-3 border-t border-emerald-200/70 flex items-center justify-between gap-2 text-xs print:hidden">
-                  <button type="button" data-download-pdf class="px-3.5 py-2 rounded-lg bg-brand text-white font-semibold hover:bg-brand-dark cursor-pointer">↓ Download PDF</button>
-                  <button type="button" data-share-hash="#smm-silver-card" class="text-emerald-800 hover:underline font-semibold cursor-pointer">Copy Link</button>
+                  <a href="pkg-smo-starter.html" class="px-3.5 py-2 rounded-lg bg-emerald-700 text-white font-bold hover:opacity-90">View Weekly Plan →</a>
+                  <button type="button" data-download-pdf class="px-3 py-2 rounded-lg bg-white border border-emerald-300 font-semibold text-emerald-800 cursor-pointer">↓ PDF</button>
                 </div>
               </article>
 
-              <article id="brand-marketing-pro-card" data-package-card data-pkg-category="Social Media & Local Growth · 4-in-1" data-pkg-title="Brand Marketing Pro" data-pkg-timeline="Monthly Retainer" class="scroll-mt-20 bg-emerald-50/50 rounded-2xl border border-emerald-200 p-6 flex flex-col">
-                <span class="text-xs font-bold uppercase text-emerald-800">4-in-1 Small Business</span>
-                <h3 class="text-lg font-bold text-slate-900 mt-1">Brand Marketing Pro</h3>
-                <div class="my-2">
-                  <div class="text-[11px] font-medium text-emerald-700">Estimated Price*</div>
-                  <div data-pkg-price data-inr="₹9,999* / mo" data-usd="$225* / mo" class="text-2xl font-extrabold text-emerald-800">₹9,999* / mo</div>
-                </div>
-                <p class="text-sm text-slate-700 mb-3">Instagram &amp; Facebook management + Meta marketing + Google Business Profile (GBP) + Website maintenance.</p>
-                <ul class="text-xs text-slate-700 space-y-1.5 flex-grow mb-4">
-                  <li>✓ Instagram &amp; Facebook page management</li>
-                  <li>✓ Meta ad campaign management support</li>
-                  <li>✓ Google Business Profile (Maps) + Website care</li>
-                </ul>
-                <div class="pt-3 border-t border-emerald-200/70 flex items-center justify-between gap-2 text-xs print:hidden">
-                  <button type="button" data-download-pdf class="px-3.5 py-2 rounded-lg bg-brand text-white font-semibold hover:bg-brand-dark cursor-pointer">↓ Download PDF</button>
-                  <button type="button" data-share-hash="#brand-marketing-pro-card" class="text-emerald-800 hover:underline font-semibold cursor-pointer">Copy Link</button>
-                </div>
-              </article>
-            </div>
-          </div>
-
-          <!-- Social Media Management -->
-          <div id="smm" data-pdf-section class="scroll-mt-20">
-            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-              <div>
-                <h2 class="text-xl sm:text-2xl font-bold text-slate-900">1. Social Media Management (SMM) — Monthly</h2>
-                <p class="text-sm text-slate-600">Monthly content creation, reels, captions, scheduling, community management &amp; reporting.</p>
-              </div>
-              <div class="flex items-center gap-2 print:hidden">
-                <button type="button" data-download-section-pdf data-section-title="Social Media Management (SMM) Packages" class="px-3 py-1.5 rounded-lg bg-brand text-white text-xs font-semibold hover:bg-brand-dark cursor-pointer">↓ All SMM PDF</button>
-                <button type="button" data-share-hash="#smm" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:border-brand hover:text-brand cursor-pointer">Copy Link</button>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              <article id="smm-starter" data-package-card data-pkg-category="Social Media Management (SMM)" data-pkg-title="Starter SMM Package" data-pkg-timeline="Monthly Retainer" class="scroll-mt-20 bg-white rounded-2xl border border-slate-200 p-6 flex flex-col">
-                <span class="text-xs font-bold uppercase text-slate-500">Starter SMM</span>
-                <h3 class="text-lg font-bold text-slate-900 mt-1">Starter SMM</h3>
-                <div class="my-3">
-                  <div class="text-[11px] font-medium text-slate-400">Estimated Price*</div>
-                  <div data-pkg-price data-inr="₹12,000 – ₹25,000* / mo" data-usd="$250 – $450* / mo" class="text-2xl font-extrabold text-slate-900">₹12,000 – ₹25,000* / mo</div>
-                </div>
-                <ul class="space-y-2 text-sm text-slate-700 flex-grow mb-5">
-                  <li>✓ 2 platforms (e.g., Instagram + Facebook)</li>
-                  <li>✓ 8–12 static posts + 2–4 reels / month</li>
-                  <li>✓ Captions, hashtag research &amp; monthly report</li>
-                </ul>
-                <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs print:hidden">
-                  <button type="button" data-download-pdf class="px-3.5 py-2 rounded-lg bg-brand text-white font-semibold hover:bg-brand-dark cursor-pointer">↓ Download PDF</button>
-                  <button type="button" data-share-hash="#smm-starter" class="text-slate-600 hover:text-brand font-semibold cursor-pointer">Copy Link</button>
-                </div>
-              </article>
-
-              <article id="smm-growth" data-package-card data-pkg-category="Social Media Management (SMM)" data-pkg-title="Growth SMM Package" data-pkg-timeline="Monthly Retainer · Most Popular" class="scroll-mt-20 relative bg-white rounded-2xl border-2 border-brand p-6 shadow-md flex flex-col">
-                <span class="absolute -top-3 right-6 px-3 py-0.5 rounded-full bg-brand text-white text-[11px] font-bold uppercase">Most Popular</span>
-                <span class="text-xs font-bold uppercase text-brand">Growth SMM</span>
-                <h3 class="text-lg font-bold text-slate-900 mt-1">Growth SMM</h3>
+              <!-- 5-Platform SMO Basic vs Advanced -->
+              <article id="smo-5platform-box" data-package-card data-pkg-category="Social Media · 5 Platforms" data-pkg-title="5-Platform SMO (Basic ₹10k / Advanced ₹15k)" data-pkg-timeline="Monthly · 2–4 Posts/Week" class="relative bg-white rounded-2xl border-2 border-brand p-6 shadow-md flex flex-col">
+                <span class="absolute -top-3 right-5 px-3 py-0.5 rounded-full bg-brand text-white text-[11px] font-bold uppercase">Most Popular</span>
+                <span class="text-xs font-bold uppercase text-brand">5 Platforms · FB, IG, X, LinkedIn, Pinterest</span>
+                <h3 class="text-xl font-bold text-slate-900 mt-1">5-Platform SMO (Basic &amp; Advanced)</h3>
                 <div class="my-3">
                   <div class="text-[11px] font-medium text-brand">Estimated Price*</div>
-                  <div data-pkg-price data-inr="₹40,000 – ₹75,000* / mo" data-usd="$750 – $1,200* / mo" class="text-2xl font-extrabold text-brand">₹40,000 – ₹75,000* / mo</div>
+                  <div data-pkg-price data-inr="₹10,000* / ₹15,000* mo" data-usd="$225* / $350* mo" class="text-2xl font-extrabold text-brand">₹10,000* / ₹15,000* mo</div>
                 </div>
-                <ul class="space-y-2 text-sm text-slate-700 flex-grow mb-5">
-                  <li>✓ 2–3 platforms</li>
-                  <li>✓ 8–10 posts + 8 reels / month</li>
-                  <li>✓ Content strategy, community management &amp; review call</li>
+                <ul class="text-xs text-slate-700 space-y-1.5 flex-grow mb-5">
+                  <li>✓ <strong>Basic (₹10,000*):</strong> 2 posts/wk/platform + 4 Reels/mo + 1 call/mo</li>
+                  <li>✓ <strong>Advanced (₹15,000*):</strong> 4 posts/wk/platform + 6 Reels/mo + Daily Stories + 2 calls/mo</li>
+                  <li>✓ Full platform-by-platform monthly report</li>
                 </ul>
                 <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs print:hidden">
-                  <button type="button" data-download-pdf class="px-3.5 py-2 rounded-lg bg-brand text-white font-semibold hover:bg-brand-dark cursor-pointer">↓ Download PDF</button>
-                  <button type="button" data-share-hash="#smm-growth" class="text-slate-600 hover:text-brand font-semibold cursor-pointer">Copy Link</button>
+                  <a href="pkg-smo-multiplatform.html" class="px-3.5 py-2 rounded-lg bg-brand text-white font-bold hover:bg-brand-dark">Compare Basic vs Adv →</a>
+                  <button type="button" data-download-pdf class="px-3 py-2 rounded-lg border border-slate-300 font-semibold text-slate-700 cursor-pointer">↓ PDF</button>
                 </div>
               </article>
 
-              <article id="smm-scale" data-package-card data-pkg-category="Social Media Management (SMM)" data-pkg-title="Scale / Enterprise SMM Package" data-pkg-timeline="Monthly Retainer" class="scroll-mt-20 bg-white rounded-2xl border border-slate-200 p-6 flex flex-col">
-                <span class="text-xs font-bold uppercase text-slate-500">Scale / Enterprise SMM</span>
-                <h3 class="text-lg font-bold text-slate-900 mt-1">Scale / Enterprise SMM</h3>
+              <!-- Growth & Scale Digital Marketing -->
+              <article id="growth-smm" data-package-card data-pkg-category="Social Media & Digital Growth" data-pkg-title="Monthly Digital Marketing & Growth SMM" data-pkg-timeline="Monthly · Weekly + Monthly Reports" class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col">
+                <span class="text-xs font-bold uppercase text-indigo-700">Growth &amp; Scale Brands</span>
+                <h3 class="text-xl font-bold text-slate-900 mt-1">Digital Marketing &amp; Growth SMM</h3>
                 <div class="my-3">
                   <div class="text-[11px] font-medium text-slate-400">Estimated Price*</div>
-                  <div data-pkg-price data-inr="₹1,00,000 – ₹2,00,000+* / mo" data-usd="$1,800 – $4,000+* / mo" class="text-2xl font-extrabold text-slate-900">₹1,00,000 – ₹2,00,000+* / mo</div>
+                  <div data-pkg-price data-inr="₹20,000 – ₹1,00,000+* / mo" data-usd="$450 – $2,000+* / mo" class="text-2xl font-extrabold text-slate-900">₹20,000 – ₹1,00,000+* / mo</div>
                 </div>
-                <ul class="space-y-2 text-sm text-slate-700 flex-grow mb-5">
-                  <li>✓ 3+ platforms</li>
-                  <li>✓ 12–15+ reels + UGC / custom shoots</li>
-                  <li>✓ Weekly performance reporting &amp; dedicated team</li>
+                <ul class="text-xs text-slate-700 space-y-1.5 flex-grow mb-5">
+                  <li>✓ <strong>Digital Marketing + SEO:</strong> ₹20,000*/mo (Weekly + Monthly reports)</li>
+                  <li>✓ <strong>Growth SMM:</strong> ₹40,000 – ₹75,000*/mo (8 reels/mo + strategy)</li>
+                  <li>✓ <strong>Scale SMM:</strong> ₹1,00,000+*/mo (12–15+ reels + UGC/shoots)</li>
                 </ul>
                 <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs print:hidden">
-                  <button type="button" data-download-pdf class="px-3.5 py-2 rounded-lg bg-brand text-white font-semibold hover:bg-brand-dark cursor-pointer">↓ Download PDF</button>
-                  <button type="button" data-share-hash="#smm-scale" class="text-slate-600 hover:text-brand font-semibold cursor-pointer">Copy Link</button>
+                  <a href="pkg-smm-growth-scale.html" class="px-3.5 py-2 rounded-lg bg-slate-900 text-white font-bold hover:bg-slate-800">View Full Tiers →</a>
+                  <button type="button" data-download-pdf class="px-3 py-2 rounded-lg border border-slate-300 font-semibold text-slate-700 cursor-pointer">↓ PDF</button>
                 </div>
               </article>
             </div>
           </div>
 
-          <!-- Meta Ads -->
-          <div id="meta-ads" data-pdf-section class="scroll-mt-20">
+          <!-- Paid Ads -->
+          <div id="paid-ads" data-pdf-section class="scroll-mt-20">
             <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
               <div>
-                <h2 class="text-xl sm:text-2xl font-bold text-slate-900">2. Meta Ads Management (Facebook &amp; Instagram)</h2>
-                <p class="text-sm text-slate-600">Management fee shown below. Paid ad spend is separate &amp; paid directly to Meta (<span data-inr="starts from ₹300/day" data-usd="starts from $5/day">starts from ₹300/day</span>).</p>
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900">2. Paid Lead Generation Ads (Meta &amp; Google PPC)</h2>
+                <p class="text-sm text-slate-600">Management fees below. Ad spend is paid directly to Meta or Google (<span data-inr="from ₹300/day" data-usd="from $5/day">from ₹300/day</span>).</p>
               </div>
-              <div class="flex items-center gap-2 print:hidden">
-                <button type="button" data-download-section-pdf data-section-title="Meta Ads Management Packages" class="px-3 py-1.5 rounded-lg bg-brand text-white text-xs font-semibold hover:bg-brand-dark cursor-pointer">↓ Meta Ads PDF</button>
-                <button type="button" data-share-hash="#meta-ads" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:border-brand hover:text-brand cursor-pointer">Copy Link</button>
-              </div>
+              <button type="button" data-download-section-pdf data-section-title="Paid Ads Management Packages" class="px-3.5 py-1.5 rounded-lg bg-brand text-white text-xs font-semibold cursor-pointer print:hidden">↓ Section PDF</button>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              <article id="meta-starter" data-package-card data-pkg-category="Meta Ads (FB & IG)" data-pkg-title="Starter Flat-Fee Meta Ads" data-pkg-timeline="Monthly Retainer" data-pkg-note="Ad spend paid directly to Meta." class="scroll-mt-20 bg-white rounded-2xl border border-slate-200 p-6 flex flex-col">
-                <span class="text-xs font-bold uppercase text-slate-500">Starter Flat-Fee Meta Ads</span>
-                <h3 class="text-lg font-bold text-slate-900 mt-1">Starter Meta Ads</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <article data-package-card data-pkg-category="Paid Ads · Meta" data-pkg-title="Meta Ads Management (Facebook & Instagram)" data-pkg-timeline="Monthly · Ad spend separate" class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col">
+                <span class="text-xs font-bold uppercase text-indigo-700">Facebook &amp; Instagram Ads</span>
+                <h3 class="text-xl font-bold text-slate-900 mt-1">Meta Ads Management</h3>
                 <div class="my-3">
-                  <div class="text-[11px] font-medium text-slate-400">Estimated Price*</div>
-                  <div data-pkg-price data-inr="₹6,000 – ₹15,000* / mo" data-usd="$150 – $400* / mo" class="text-2xl font-extrabold text-slate-900">₹6,000 – ₹15,000* / mo</div>
+                  <div class="text-[11px] font-medium text-slate-400">Estimated Management Fee*</div>
+                  <div data-pkg-price data-inr="₹6,000 – ₹50,000+* / mo" data-usd="$150 – $1,200+* / mo" class="text-2xl font-extrabold text-slate-900">₹6,000 – ₹50,000+* / mo</div>
                 </div>
-                <p class="text-sm text-slate-600 mb-3">No long-term lock-in, campaign setup, conversion tracking &amp; monthly report.</p>
                 <ul class="text-xs text-slate-700 space-y-1.5 flex-grow mb-5">
-                  <li>✓ Campaign setup + Pixel &amp; CAPI tracking</li>
-                  <li>✓ A/B ad creative testing + monthly report</li>
+                  <li>✓ Starter Flat-Fee (₹6k–₹15k*), Growth (₹20k–₹40k*), Scale (₹50k+*)</li>
+                  <li>✓ Pixel + CAPI tracking, retargeting &amp; weekly creative testing</li>
                 </ul>
                 <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs print:hidden">
-                  <button type="button" data-download-pdf class="px-3.5 py-2 rounded-lg bg-brand text-white font-semibold hover:bg-brand-dark cursor-pointer">↓ Download PDF</button>
-                  <button type="button" data-share-hash="#meta-starter" class="text-slate-600 hover:text-brand font-semibold cursor-pointer">Copy Link</button>
+                  <a href="pkg-meta-ads.html" class="px-4 py-2 rounded-lg bg-brand text-white font-bold hover:bg-brand-dark">View Meta Ads Page →</a>
+                  <button type="button" data-download-pdf class="px-3.5 py-2 rounded-lg border border-slate-300 font-semibold text-slate-700 cursor-pointer">↓ PDF</button>
                 </div>
               </article>
 
-              <article id="meta-growth" data-package-card data-pkg-category="Meta Ads (FB & IG)" data-pkg-title="Growth Meta Ads Package" data-pkg-timeline="Monthly Retainer · Most Popular" data-pkg-note="Ad spend paid directly to Meta." class="scroll-mt-20 relative bg-white rounded-2xl border-2 border-brand p-6 shadow-sm flex flex-col">
-                <span class="absolute -top-3 right-6 px-3 py-0.5 rounded-full bg-brand text-white text-[11px] font-bold uppercase">Most Popular</span>
-                <span class="text-xs font-bold uppercase text-brand">Growth Meta Ads</span>
-                <h3 class="text-lg font-bold text-slate-900 mt-1">Growth Meta Ads</h3>
+              <article data-package-card data-pkg-category="Paid Ads · Google PPC" data-pkg-title="Google Ads (PPC) Management" data-pkg-timeline="Monthly · Ad spend separate" class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col">
+                <span class="text-xs font-bold uppercase text-sky-700">Google Search, PMax &amp; YouTube</span>
+                <h3 class="text-xl font-bold text-slate-900 mt-1">Google Ads (PPC) Management</h3>
                 <div class="my-3">
-                  <div class="text-[11px] font-medium text-brand">Estimated Price*</div>
-                  <div data-pkg-price data-inr="₹20,000 – ₹40,000* / mo" data-usd="$500 – $900* / mo" class="text-2xl font-extrabold text-brand">₹20,000 – ₹40,000* / mo</div>
+                  <div class="text-[11px] font-medium text-slate-400">Estimated Management Fee*</div>
+                  <div data-pkg-price data-inr="₹15,000 – ₹1,50,000+* / mo" data-usd="$350 – $1,800+* / mo" class="text-2xl font-extrabold text-slate-900">₹15,000 – ₹1,50,000+* / mo</div>
                 </div>
-                <p class="text-sm text-slate-600 mb-3">Multi-funnel campaigns, retargeting, weekly creative testing &amp; bi-weekly strategy calls.</p>
                 <ul class="text-xs text-slate-700 space-y-1.5 flex-grow mb-5">
-                  <li>✓ Cold + retargeting ad funnels</li>
-                  <li>✓ Weekly creative testing &amp; bi-weekly calls</li>
+                  <li>✓ Starter (₹15k–₹25k*), Growth (₹35k–₹60k*), Scale (₹75k+*)</li>
+                  <li>✓ Conversion tracking, negative keyword cleanup &amp; monthly report</li>
                 </ul>
                 <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs print:hidden">
-                  <button type="button" data-download-pdf class="px-3.5 py-2 rounded-lg bg-brand text-white font-semibold hover:bg-brand-dark cursor-pointer">↓ Download PDF</button>
-                  <button type="button" data-share-hash="#meta-growth" class="text-slate-600 hover:text-brand font-semibold cursor-pointer">Copy Link</button>
-                </div>
-              </article>
-
-              <article id="meta-scale" data-package-card data-pkg-category="Meta Ads (FB & IG)" data-pkg-title="Scale Meta Ads Package" data-pkg-timeline="Monthly Retainer" data-pkg-note="Ad spend paid directly to Meta." class="scroll-mt-20 bg-white rounded-2xl border border-slate-200 p-6 flex flex-col">
-                <span class="text-xs font-bold uppercase text-slate-500">Scale Meta Ads</span>
-                <h3 class="text-lg font-bold text-slate-900 mt-1">Scale Meta Ads</h3>
-                <div class="my-3">
-                  <div class="text-[11px] font-medium text-slate-400">Estimated Price*</div>
-                  <div data-pkg-price data-inr="₹50,000+*/mo or 10–15% spend" data-usd="$1,200+*/mo or 10–15% spend" class="text-2xl font-extrabold text-slate-900">₹50,000+*/mo or 10–15% spend</div>
-                </div>
-                <p class="text-sm text-slate-600 mb-3">Full creative pipeline, CRM offline conversion sync, weekly executive reporting.</p>
-                <ul class="text-xs text-slate-700 space-y-1.5 flex-grow mb-5">
-                  <li>✓ Full ad creative pipeline + CRM sync</li>
-                  <li>✓ Weekly performance reporting</li>
-                </ul>
-                <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs print:hidden">
-                  <button type="button" data-download-pdf class="px-3.5 py-2 rounded-lg bg-brand text-white font-semibold hover:bg-brand-dark cursor-pointer">↓ Download PDF</button>
-                  <button type="button" data-share-hash="#meta-scale" class="text-slate-600 hover:text-brand font-semibold cursor-pointer">Copy Link</button>
+                  <a href="pkg-google-ads.html" class="px-4 py-2 rounded-lg bg-brand text-white font-bold hover:bg-brand-dark">View Google Ads Page →</a>
+                  <button type="button" data-download-pdf class="px-3.5 py-2 rounded-lg border border-slate-300 font-semibold text-slate-700 cursor-pointer">↓ PDF</button>
                 </div>
               </article>
             </div>
           </div>
 
-          <!-- Google Ads -->
-          <div id="google-ads" data-pdf-section class="scroll-mt-20">
-            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-              <div>
-                <h2 class="text-xl sm:text-2xl font-bold text-slate-900">3. Google Ads (PPC) Management</h2>
-                <p class="text-sm text-slate-600">Search, Performance Max &amp; YouTube lead generation. Ad spend paid directly to Google.</p>
-              </div>
-              <div class="flex items-center gap-2 print:hidden">
-                <button type="button" data-download-section-pdf data-section-title="Google Ads (PPC) Packages" class="px-3 py-1.5 rounded-lg bg-brand text-white text-xs font-semibold hover:bg-brand-dark cursor-pointer">↓ Google Ads PDF</button>
-                <button type="button" data-share-hash="#google-ads" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:border-brand hover:text-brand cursor-pointer">Copy Link</button>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              <article id="ppc-starter" data-package-card data-pkg-category="Google Ads (PPC)" data-pkg-title="Starter Google PPC Package" data-pkg-timeline="Monthly Retainer" data-pkg-note="Google ad spend paid directly to Google." class="scroll-mt-20 bg-white rounded-2xl border border-slate-200 p-6 flex flex-col">
-                <span class="text-xs font-bold uppercase text-slate-500">Starter Google PPC</span>
-                <h3 class="text-lg font-bold text-slate-900 mt-1">Starter Google PPC</h3>
-                <div class="my-3">
-                  <div class="text-[11px] font-medium text-slate-400">Estimated Price*</div>
-                  <div data-pkg-price data-inr="₹15,000 – ₹25,000* / mo" data-usd="$350 – $600* / mo" class="text-2xl font-extrabold text-slate-900">₹15,000 – ₹25,000* / mo</div>
-                </div>
-                <p class="text-sm text-slate-600 mb-3">1–2 targeted Google Search campaigns with conversion tracking &amp; wasted-click blocking.</p>
-                <ul class="text-xs text-slate-700 space-y-1.5 flex-grow mb-5">
-                  <li>✓ 1–2 Search campaigns + conversion setup</li>
-                  <li>✓ Negative keyword cleanup + monthly report</li>
-                </ul>
-                <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs print:hidden">
-                  <button type="button" data-download-pdf class="px-3.5 py-2 rounded-lg bg-brand text-white font-semibold hover:bg-brand-dark cursor-pointer">↓ Download PDF</button>
-                  <button type="button" data-share-hash="#ppc-starter" class="text-slate-600 hover:text-brand font-semibold cursor-pointer">Copy Link</button>
-                </div>
-              </article>
-
-              <article id="ppc-growth" data-package-card data-pkg-category="Google Ads (PPC)" data-pkg-title="Growth Google PPC Package" data-pkg-timeline="Monthly Retainer · Most Popular" data-pkg-note="Google ad spend paid directly to Google." class="scroll-mt-20 relative bg-white rounded-2xl border-2 border-brand p-6 shadow-sm flex flex-col">
-                <span class="absolute -top-3 right-6 px-3 py-0.5 rounded-full bg-brand text-white text-[11px] font-bold uppercase">Most Popular</span>
-                <span class="text-xs font-bold uppercase text-brand">Growth Google PPC</span>
-                <h3 class="text-lg font-bold text-slate-900 mt-1">Growth Google PPC</h3>
-                <div class="my-3">
-                  <div class="text-[11px] font-medium text-brand">Estimated Price*</div>
-                  <div data-pkg-price data-inr="₹35,000 – ₹60,000* / mo" data-usd="$750 – $1,500* / mo" class="text-2xl font-extrabold text-brand">₹35,000 – ₹60,000* / mo</div>
-                </div>
-                <p class="text-sm text-slate-600 mb-3">Multi-campaign search &amp; retargeting with call/form lead tracking &amp; A/B ad copy.</p>
-                <ul class="text-xs text-slate-700 space-y-1.5 flex-grow mb-5">
-                  <li>✓ Multi-campaign + search-term optimization</li>
-                  <li>✓ A/B ad testing + call &amp; form tracking</li>
-                </ul>
-                <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs print:hidden">
-                  <button type="button" data-download-pdf class="px-3.5 py-2 rounded-lg bg-brand text-white font-semibold hover:bg-brand-dark cursor-pointer">↓ Download PDF</button>
-                  <button type="button" data-share-hash="#ppc-growth" class="text-slate-600 hover:text-brand font-semibold cursor-pointer">Copy Link</button>
-                </div>
-              </article>
-
-              <article id="ppc-scale" data-package-card data-pkg-category="Google Ads (PPC)" data-pkg-title="Scale Google PPC Package" data-pkg-timeline="Monthly Retainer" data-pkg-note="Google ad spend paid directly to Google." class="scroll-mt-20 bg-white rounded-2xl border border-slate-200 p-6 flex flex-col">
-                <span class="text-xs font-bold uppercase text-slate-500">Scale Google PPC</span>
-                <h3 class="text-lg font-bold text-slate-900 mt-1">Scale Google PPC</h3>
-                <div class="my-3">
-                  <div class="text-[11px] font-medium text-slate-400">Estimated Price*</div>
-                  <div data-pkg-price data-inr="₹75,000 – ₹1,50,000+* / mo" data-usd="$1,800+* / mo" class="text-2xl font-extrabold text-slate-900">₹75,000 – ₹1,50,000+* / mo</div>
-                </div>
-                <p class="text-sm text-slate-600 mb-3">Full-funnel Google Ads with offline CRM attribution, landing page optimization &amp; dedicated strategist.</p>
-                <ul class="text-xs text-slate-700 space-y-1.5 flex-grow mb-5">
-                  <li>✓ Offline CRM conversion sync + CRO</li>
-                  <li>✓ Dedicated PPC growth strategist</li>
-                </ul>
-                <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs print:hidden">
-                  <button type="button" data-download-pdf class="px-3.5 py-2 rounded-lg bg-brand text-white font-semibold hover:bg-brand-dark cursor-pointer">↓ Download PDF</button>
-                  <button type="button" data-share-hash="#ppc-scale" class="text-slate-600 hover:text-brand font-semibold cursor-pointer">Copy Link</button>
-                </div>
-              </article>
-            </div>
-          </div>
-
-          <!-- Bundle Rule & Main Site CTA -->
-          <div id="bundle-rule" class="scroll-mt-20 bg-brand-soft border border-brand/20 rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
+          <div class="bg-brand-soft border border-brand/20 rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h3 class="font-bold text-slate-900 text-lg">Monthly Bundle Rule: Save 10%</h3>
-              <p class="text-sm text-slate-700 mt-0.5">Save 10% on management fees when bundling 2 or more monthly retainers (e.g., SMM + Meta Ads + SEO).</p>
+              <h3 class="font-bold text-slate-900 text-lg">Save 10% When Bundling 2+ Monthly Plans</h3>
+              <p class="text-sm text-slate-700 mt-0.5">Combine Social Media + Meta Ads + SEO, or ask for a custom plan tailored to your budget.</p>
             </div>
-            <div class="flex flex-wrap gap-2 print:hidden">
-              <a href="addons-pricing.html" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-800 text-xs font-semibold hover:border-brand">Add Single Posts / Reels →</a>
-              <a href="https://growautoai.com/" target="_blank" rel="noopener" class="px-5 py-2.5 rounded-xl bg-brand text-white text-xs font-semibold hover:bg-brand-dark transition">Visit growautoai.com →</a>
-            </div>
+            <a href="addons-pricing.html" class="px-4 py-2.5 rounded-xl bg-brand text-white text-xs font-bold hover:bg-brand-dark">Add Single Posts / Reels →</a>
           </div>
         </div>
       </section>
     </main>
 
-    <footer class="bg-slate-900 text-slate-300 py-8 border-t border-slate-800 print:hidden">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
-        <span>© 2026 GrowAutoAi · <a href="https://growautoai.com/" target="_blank" rel="noopener" class="text-emerald-400 hover:underline">growautoai.com</a></span>
-        <div class="flex flex-wrap justify-center gap-4 text-slate-400">
-          <a href="index.html" class="hover:text-white">All Prices</a>
-          <a href="starter-packs.html" class="hover:text-white">Start Small</a>
-          <a href="web-pricing.html" class="hover:text-white">Websites</a>
-          <a href="ai-pricing.html" class="hover:text-white">AI &amp; Bots</a>
-          <a href="marketing-pricing.html" class="text-white font-semibold">Social &amp; Ads</a>
-          <a href="seo-pricing.html" class="hover:text-white">Google &amp; SEO</a>
-          <a href="addons-pricing.html" class="hover:text-white">Add-Ons</a>
-        </div>
-      </div>
-    </footer>
+    <script>GrowLayout.renderFooter("marketing-pricing.html");</script>
   </body>
 </html>

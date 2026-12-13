@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow, noarchive" />
     <meta name="googlebot" content="noindex, nofollow" />
-    <title>Start Small &amp; Micro Starter Packs — GrowAutoAi</title>
+    <title>Start Small &amp; Micro Trial Packs — GrowAutoAi</title>
     <link rel="stylesheet" href="styles.css" />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <style type="text/tailwindcss">
@@ -16,372 +16,176 @@
         --color-accent: #43b02a;
       }
     </style>
+    <script src="layout.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js" defer></script>
     <script src="pdf-generator.js" defer></script>
     <script src="script.js" defer></script>
   </head>
   <body class="bg-slate-50 text-slate-900 antialiased">
-    <div data-client-banner class="hidden bg-brand text-white text-xs sm:text-sm py-2 px-4 text-center font-medium">
-      Estimate Prepared for <span data-client-name class="font-bold underline decoration-white/60">Client</span> ·
-      <span data-tax-note class="opacity-90">India Estimated Pricing (INR · +18% GST applicable)</span>
-    </div>
-
-    <div class="hidden print:flex items-center justify-between border-b border-slate-300 pb-4 mb-6 px-4 pt-4">
-      <img src="logo.webp" alt="GrowAutoAi" class="h-9 w-auto" />
-      <div class="text-right text-xs text-slate-600">
-        <div class="font-bold text-slate-900 text-sm">Small Business &amp; Micro Starter Packs*</div>
-        <div>Main Website: https://growautoai.com/ · <span data-tax-note>India Estimated Pricing (INR · +18% GST)</span></div>
-      </div>
-    </div>
-
-    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 print:hidden">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center justify-between h-14 lg:h-16 gap-3">
-          <a href="index.html" class="flex items-center shrink-0">
-            <img src="logo.webp" alt="GrowAutoAi" class="h-7 sm:h-8 w-auto object-contain" />
-          </a>
-
-          <nav aria-label="Price Pages Navigation" class="hidden lg:flex items-center gap-0.5 xl:gap-1 whitespace-nowrap">
-            <a href="index.html" class="px-2.5 py-1.5 rounded-lg text-[13px] font-medium text-slate-600 hover:bg-slate-100 transition whitespace-nowrap">All Prices</a>
-            <a href="starter-packs.html" class="px-2.5 py-1.5 rounded-lg text-[13px] font-semibold bg-emerald-50 text-emerald-700 whitespace-nowrap">Start Small</a>
-            <a href="web-pricing.html" class="px-2.5 py-1.5 rounded-lg text-[13px] font-medium text-slate-600 hover:bg-slate-100 transition whitespace-nowrap">Websites</a>
-            <a href="ai-pricing.html" class="px-2.5 py-1.5 rounded-lg text-[13px] font-medium text-slate-600 hover:bg-slate-100 transition whitespace-nowrap">AI &amp; Bots</a>
-            <a href="marketing-pricing.html" class="px-2.5 py-1.5 rounded-lg text-[13px] font-medium text-slate-600 hover:bg-slate-100 transition whitespace-nowrap">Social &amp; Ads</a>
-            <a href="seo-pricing.html" class="px-2.5 py-1.5 rounded-lg text-[13px] font-medium text-slate-600 hover:bg-slate-100 transition whitespace-nowrap">Google &amp; SEO</a>
-            <a href="addons-pricing.html" class="px-2.5 py-1.5 rounded-lg text-[13px] font-medium text-slate-600 hover:bg-slate-100 transition whitespace-nowrap">Add-Ons</a>
-          </nav>
-
-          <div class="flex items-center gap-2 shrink-0">
-            <div class="inline-flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200 whitespace-nowrap" role="group" aria-label="Currency Toggle">
-              <button type="button" data-currency-btn="inr" class="px-2.5 py-1 rounded-md text-xs font-semibold transition cursor-pointer whitespace-nowrap">INR ₹</button>
-              <button type="button" data-currency-btn="usd" class="px-2.5 py-1 rounded-md text-xs font-semibold transition cursor-pointer whitespace-nowrap">USD $</button>
-            </div>
-            <button type="button" data-copy-current-link aria-label="Copy Page Link" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-200 bg-white text-slate-700 hover:border-brand hover:text-brand transition cursor-pointer">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
-              </svg>
-            </button>
-            <a href="https://growautoai.com/" target="_blank" rel="noopener" class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand text-white text-xs font-semibold hover:bg-brand-dark transition whitespace-nowrap">
-              <span>Main Site</span>
-              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H18m0 0v4.5M18 6l-7.5 7.5M10.5 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4.5"/>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-    </header>
-
-    <div class="bg-white border-b border-slate-200 print:hidden">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-4 text-xs">
-        <div class="hidden md:flex items-center gap-2 text-slate-500 whitespace-nowrap">
-          <a href="index.html" class="hover:text-brand">All Prices</a>
-          <span>/</span>
-          <span class="font-semibold text-slate-800">Start Small Packs</span>
-        </div>
-        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar whitespace-nowrap w-full md:w-auto">
-          <a href="#one-time-micro" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-brand-soft hover:text-brand font-medium shrink-0">One-Time Packs</a>
-          <a href="#monthly-micro" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-brand-soft hover:text-brand font-medium shrink-0">Monthly Plans</a>
-          <a href="#next-steps" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-brand-soft hover:text-brand font-medium shrink-0">Bigger Upgrades</a>
-        </div>
-      </div>
-    </div>
+    <script>
+      GrowLayout.renderTopShell({
+        active: "starter-packs.html",
+        printTitle: "Start Small & Low-Budget Entry Packs*",
+        breadcrumb: [
+          { href: "index.html", label: "All Prices" },
+          { label: "Start Small" }
+        ],
+        chips: [
+          { href: "#entry-one-time", label: "One-Time Packs", accent: true },
+          { href: "#entry-monthly", label: "Monthly Small Plans" }
+        ]
+      });
+    </script>
 
     <main>
       <section class="bg-white border-b border-slate-200 py-8 sm:py-12">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-wider mb-3">Pocket-Friendly Entry Packages</span>
           <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Start Small With Low-Budget Packages</h1>
-          <p class="mt-2 text-slate-600 text-sm sm:text-base">
-            Best for shop owners, clinics, coaches, freelancers, and local businesses who want to test results before upgrading to bigger plans.
-          </p>
+          <p class="mt-2 text-slate-600 text-sm sm:text-base">Best for local shops, clinics, coaches &amp; small businesses wanting a clean start before scaling up.</p>
           <p data-tax-note class="mt-2 text-xs font-semibold text-brand">India Estimated Pricing (INR · +18% GST applicable)</p>
 
           <div class="mt-5 flex flex-wrap justify-center gap-2.5 print:hidden">
-            <button type="button" data-download-page-pdf class="px-4 py-2 rounded-xl bg-brand text-white text-xs font-bold hover:bg-brand-dark transition cursor-pointer inline-flex items-center gap-1.5">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>
-              </svg>
-              <span>Download All Starter Packs PDF</span>
-            </button>
-            <button type="button" data-copy-current-link class="px-4 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-700 hover:border-brand hover:text-brand cursor-pointer">Copy Page Link</button>
-          </div>
-
-          <div class="mt-5 max-w-2xl mx-auto rounded-xl bg-amber-50/80 border border-amber-200 px-4 py-2.5 text-left text-xs text-slate-700">
-            <strong class="text-slate-900">* Estimated Prices Only:</strong> Prices below are starting estimates—not fixed. Final deal amount can be customized lower or higher based on your exact requirements.
+            <button type="button" data-download-page-pdf class="px-4 py-2 rounded-xl bg-brand text-white text-xs font-bold hover:bg-brand-dark transition cursor-pointer">↓ Download All Starter Packs PDF</button>
+            <button type="button" data-copy-current-link class="px-4 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-700 hover:border-brand cursor-pointer">Copy Page Link</button>
           </div>
         </div>
       </section>
 
-      <!-- One-Time Micro Packs -->
-      <section id="one-time-micro" data-pdf-section class="scroll-mt-20 py-8 sm:py-12">
+      <section id="entry-one-time" data-pdf-section class="scroll-mt-20 py-8 sm:py-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-            <div>
-              <h2 class="text-xl sm:text-2xl font-bold text-slate-900">1. One-Time Micro Starter Packs</h2>
-              <p class="text-sm text-slate-600">Pay once and get started quickly—no big upfront commitment.</p>
-            </div>
-            <button type="button" data-download-section-pdf data-section-title="One-Time Starter Packs" class="px-3.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700 hover:border-brand hover:text-brand cursor-pointer print:hidden">↓ Section PDF</button>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">1. One-Time Starter Packs</h2>
+            <button type="button" data-download-section-pdf data-section-title="One-Time Starter Packs" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700 cursor-pointer print:hidden">↓ Section PDF</button>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            <article id="quick-audit" data-package-card data-pkg-category="Start Small · One-Time" data-pkg-title="24-Hour Website / Ads Quick Audit" data-pkg-timeline="24 Hours" class="scroll-mt-20 bg-white rounded-2xl border border-slate-200 p-6 flex flex-col">
+            <article data-package-card data-pkg-category="Start Small · One-Time" data-pkg-title="24-Hour Quick Website / Ads Audit" data-pkg-timeline="24 Hours" class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col">
               <span class="text-xs font-bold uppercase text-emerald-700">Lowest Entry · 24 Hours</span>
               <h3 class="text-lg font-bold text-slate-900 mt-1">24-Hour Website / Ads Quick Audit</h3>
-              <div class="my-3">
-                <div class="text-[11px] font-medium text-slate-400">Estimated Price*</div>
-                <div data-pkg-price data-inr="₹599 – ₹1,999*" data-usd="$19 – $49*" class="text-2xl font-extrabold text-slate-900">₹599 – ₹1,999*</div>
-              </div>
-              <p class="text-xs text-slate-600 mb-3">Find what is stopping calls/leads on your website, Google Maps, or ads with a clear 1-page action report.</p>
-              <ul class="text-xs text-slate-700 space-y-1.5 flex-grow mb-4">
-                <li>✓ Website speed &amp; mobile layout check</li>
-                <li>✓ Google Maps &amp; ad leak review</li>
-                <li>✓ Plain-language 1-page action plan</li>
-              </ul>
-              <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs print:hidden">
-                <button type="button" data-download-pdf class="px-3 py-1.5 rounded-lg bg-brand text-white font-semibold hover:bg-brand-dark cursor-pointer">↓ PDF</button>
-                <div class="flex items-center gap-3">
-                  <button type="button" data-share-hash="#quick-audit" class="text-slate-600 hover:text-brand font-semibold cursor-pointer">Copy Link</button>
-                  <a href="seo-pricing.html#audits" class="font-semibold text-brand hover:underline">Audits →</a>
-                </div>
+              <div data-pkg-price data-inr="₹599 – ₹1,999*" data-usd="$19 – $49*" class="text-2xl font-extrabold text-slate-900 my-3">₹599 – ₹1,999*</div>
+              <p class="text-xs text-slate-600 flex-grow mb-4">Clear 1-page action report finding what is stopping calls and leads.</p>
+              <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs print:hidden">
+                <a href="pkg-basic-seo-setup.html" class="font-bold text-brand hover:underline">Open Details →</a>
+                <button type="button" data-download-pdf class="px-3 py-1.5 rounded-lg bg-brand text-white font-semibold cursor-pointer">↓ PDF</button>
               </div>
             </article>
 
-            <article id="single-page-web" data-package-card data-pkg-category="Start Small · One-Time" data-pkg-title="Single Page / Pay-Per-Task Fix" data-pkg-timeline="1–3 Days" class="scroll-mt-20 bg-white rounded-2xl border border-slate-200 p-6 flex flex-col">
-              <span class="text-xs font-bold uppercase text-slate-500">1-Page Design / Fix</span>
-              <h3 class="text-lg font-bold text-slate-900 mt-1">Single Page / Pay-Per-Task</h3>
-              <div class="my-3">
-                <div class="text-[11px] font-medium text-slate-400">Estimated Price*</div>
-                <div data-pkg-price data-inr="₹1,000 – ₹3,000* / page" data-usd="$25 – $69* / page" class="text-2xl font-extrabold text-slate-900">₹1,000 – ₹3,000* / page</div>
-              </div>
-              <p class="text-xs text-slate-600 mb-3">Need just 1 clean page, menu page, or a quick website update/fix (pay-per-task)?</p>
-              <ul class="text-xs text-slate-700 space-y-1.5 flex-grow mb-4">
-                <li>✓ Single landing or menu page</li>
-                <li>✓ Or quick site bug / speed / form fix</li>
-                <li>✓ Pay-per-task from ₹2,000*</li>
-              </ul>
-              <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs print:hidden">
-                <button type="button" data-download-pdf class="px-3 py-1.5 rounded-lg bg-brand text-white font-semibold hover:bg-brand-dark cursor-pointer">↓ PDF</button>
-                <div class="flex items-center gap-3">
-                  <button type="button" data-share-hash="#single-page-web" class="text-slate-600 hover:text-brand font-semibold cursor-pointer">Copy Link</button>
-                  <a href="web-pricing.html#care-plans" class="font-semibold text-brand hover:underline">Web Care →</a>
-                </div>
+            <article data-package-card data-pkg-category="Start Small · Branding" data-pkg-title="Logo Design (5–8 Options + Vector/PSD)" data-pkg-timeline="2–3 Days" class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col">
+              <span class="text-xs font-bold uppercase text-amber-700">Branding · 2–3 Days</span>
+              <h3 class="text-lg font-bold text-slate-900 mt-1">Logo Design Package</h3>
+              <div data-pkg-price data-inr="₹1,000*" data-usd="$25*" class="text-2xl font-extrabold text-slate-900 my-3">₹1,000*</div>
+              <p class="text-xs text-slate-600 flex-grow mb-4">5–8 custom logo design options; final selected logo delivered in Vector &amp; PSD files.</p>
+              <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs print:hidden">
+                <a href="addons-pricing.html" class="font-bold text-brand hover:underline">See Add-Ons →</a>
+                <button type="button" data-download-pdf class="px-3 py-1.5 rounded-lg bg-brand text-white font-semibold cursor-pointer">↓ PDF</button>
               </div>
             </article>
 
-            <article id="whatsapp-mini-bot" data-package-card data-pkg-category="Start Small · One-Time" data-pkg-title="Basic WhatsApp Auto-Reply Bot" data-pkg-timeline="2–5 Days" class="scroll-mt-20 bg-white rounded-2xl border border-slate-200 p-6 flex flex-col">
-              <span class="text-xs font-bold uppercase text-sky-700">AI Entry · Fast Setup</span>
-              <h3 class="text-lg font-bold text-slate-900 mt-1">Basic WhatsApp Auto-Reply Bot</h3>
-              <div class="my-3">
-                <div class="text-[11px] font-medium text-slate-400">Estimated Price*</div>
-                <div data-pkg-price data-inr="₹2,000 – ₹9,999*" data-usd="$49 – $250*" class="text-2xl font-extrabold text-slate-900">₹2,000 – ₹9,999*</div>
-              </div>
-              <p class="text-xs text-slate-600 mb-3">Auto-replies to client FAQs, collects name/phone/need, and sends instant lead alerts to you.</p>
-              <ul class="text-xs text-slate-700 space-y-1.5 flex-grow mb-4">
-                <li>✓ 24×7 instant greeting &amp; FAQ replies</li>
-                <li>✓ Captures name, phone &amp; requirement</li>
-                <li>✓ Sends lead alerts directly to you</li>
-              </ul>
-              <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs print:hidden">
-                <button type="button" data-download-pdf class="px-3 py-1.5 rounded-lg bg-brand text-white font-semibold hover:bg-brand-dark cursor-pointer">↓ PDF</button>
-                <div class="flex items-center gap-3">
-                  <button type="button" data-share-hash="#whatsapp-mini-bot" class="text-slate-600 hover:text-brand font-semibold cursor-pointer">Copy Link</button>
-                  <a href="ai-pricing.html#entry-bot" class="font-semibold text-brand hover:underline">AI Tiers →</a>
-                </div>
+            <article data-package-card data-pkg-category="Start Small · AI" data-pkg-title="WhatsApp Automation Setup & Basic CRM" data-pkg-timeline="3–7 Days" class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col">
+              <span class="text-xs font-bold uppercase text-sky-700">AI &amp; Bots · 3–7 Days</span>
+              <h3 class="text-lg font-bold text-slate-900 mt-1">WhatsApp Automation Setup</h3>
+              <div data-pkg-price data-inr="₹8,000* (Mini ₹2k+*)" data-usd="$199* (Mini $49+*)" class="text-2xl font-extrabold text-slate-900 my-3">₹8,000* (Mini ₹2k+*)</div>
+              <p class="text-xs text-slate-600 flex-grow mb-4">WhatsApp Business API setup, chatbot auto-replies, basic CRM &amp; campaign messaging.</p>
+              <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs print:hidden">
+                <a href="pkg-whatsapp-automation.html" class="font-bold text-brand hover:underline">Open Page →</a>
+                <button type="button" data-download-pdf class="px-3 py-1.5 rounded-lg bg-brand text-white font-semibold cursor-pointer">↓ PDF</button>
               </div>
             </article>
 
-            <article id="mini-website" data-package-card data-pkg-category="Start Small · One-Time" data-pkg-title="Small Business Starter Website" data-pkg-timeline="3–5 Days" class="scroll-mt-20 relative bg-white rounded-2xl border-2 border-brand p-6 shadow-sm flex flex-col">
+            <article data-package-card data-pkg-category="Start Small · Website" data-pkg-title="Small Business Starter Website (1–7 Pages)" data-pkg-timeline="3–7 Days" class="relative bg-white rounded-2xl border-2 border-brand p-6 flex flex-col">
               <span class="absolute -top-3 right-5 px-2.5 py-0.5 rounded-full bg-brand text-white text-[10px] font-bold uppercase">Best Small Web</span>
-              <span class="text-xs font-bold uppercase text-brand">Starter Website · 3–5 Days</span>
+              <span class="text-xs font-bold uppercase text-brand">Starter Website · 3–7 Days</span>
               <h3 class="text-lg font-bold text-slate-900 mt-1">Small Business Starter Website</h3>
-              <div class="my-3">
-                <div class="text-[11px] font-medium text-slate-400">Estimated Price*</div>
-                <div data-pkg-price data-inr="₹3,800 – ₹5,800*" data-usd="$99 – $149*" class="text-2xl font-extrabold text-brand">₹3,800 – ₹5,800*</div>
-              </div>
-              <p class="text-xs text-slate-600 mb-3">Clean mobile-responsive business site with WhatsApp button, enquiry form &amp; basic SEO so clients trust you online.</p>
-              <ul class="text-xs text-slate-700 space-y-1.5 flex-grow mb-4">
-                <li>✓ 1–3 clean mobile-friendly pages</li>
-                <li>✓ WhatsApp chat button + enquiry form</li>
-                <li>✓ Basic Google SEO &amp; SSL security</li>
-              </ul>
-              <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs print:hidden">
-                <button type="button" data-download-pdf class="px-3 py-1.5 rounded-lg bg-brand text-white font-semibold hover:bg-brand-dark cursor-pointer">↓ PDF</button>
-                <div class="flex items-center gap-3">
-                  <button type="button" data-share-hash="#mini-website" class="text-slate-600 hover:text-brand font-semibold cursor-pointer">Copy Link</button>
-                  <a href="web-pricing.html#starter-promo" class="font-semibold text-brand hover:underline">Web Tiers →</a>
-                </div>
+              <div data-pkg-price data-inr="₹3,800 – ₹14,300*" data-usd="$99 – $325*" class="text-2xl font-extrabold text-brand my-3">₹3,800 – ₹14,300*</div>
+              <p class="text-xs text-slate-600 flex-grow mb-4">Mobile-responsive website with WhatsApp button, enquiry form &amp; SSL.</p>
+              <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs print:hidden">
+                <a href="pkg-starter-website.html" class="font-bold text-brand hover:underline">Open Page →</a>
+                <button type="button" data-download-pdf class="px-3 py-1.5 rounded-lg bg-brand text-white font-semibold cursor-pointer">↓ PDF</button>
               </div>
             </article>
 
-            <article id="classic-website" data-package-card data-pkg-category="Start Small · One-Time" data-pkg-title="Basic / Classic Business Website" data-pkg-timeline="5–7 Days" class="scroll-mt-20 bg-white rounded-2xl border border-slate-200 p-6 flex flex-col">
-              <span class="text-xs font-bold uppercase text-slate-500">Multi-Page · 5–7 Days</span>
-              <h3 class="text-lg font-bold text-slate-900 mt-1">Basic / Classic Business Website</h3>
-              <div class="my-3">
-                <div class="text-[11px] font-medium text-slate-400">Estimated Price*</div>
-                <div data-pkg-price data-inr="₹7,800 – ₹14,300*" data-usd="$175 – $325*" class="text-2xl font-extrabold text-slate-900">₹7,800 – ₹14,300*</div>
-              </div>
-              <p class="text-xs text-slate-600 mb-3">5–7 pages, SSL, mobile layout, live WhatsApp/chat &amp; enquiry form—ideal for local brands &amp; clinics.</p>
-              <ul class="text-xs text-slate-700 space-y-1.5 flex-grow mb-4">
-                <li>✓ 5–7 structured business pages</li>
-                <li>✓ Mobile responsive + live WhatsApp/chat</li>
-                <li>✓ SSL + contact &amp; lead forms</li>
-              </ul>
-              <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs print:hidden">
-                <button type="button" data-download-pdf class="px-3 py-1.5 rounded-lg bg-brand text-white font-semibold hover:bg-brand-dark cursor-pointer">↓ PDF</button>
-                <div class="flex items-center gap-3">
-                  <button type="button" data-share-hash="#classic-website" class="text-slate-600 hover:text-brand font-semibold cursor-pointer">Copy Link</button>
-                  <a href="web-pricing.html#quick-launch" class="font-semibold text-brand hover:underline">Details →</a>
-                </div>
+            <article data-package-card data-pkg-category="Start Small · SEO" data-pkg-title="Website Basic SEO & Maps Setup" data-pkg-timeline="3–5 Days" class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col">
+              <span class="text-xs font-bold uppercase text-teal-700">Google Maps &amp; Analytics</span>
+              <h3 class="text-lg font-bold text-slate-900 mt-1">Website Basic SEO Setup</h3>
+              <div data-pkg-price data-inr="₹6,000*" data-usd="$150*" class="text-2xl font-extrabold text-slate-900 my-3">₹6,000*</div>
+              <p class="text-xs text-slate-600 flex-grow mb-4">Google Business Profile, Google Maps, Analytics, Search Console &amp; Pixel tracking.</p>
+              <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs print:hidden">
+                <a href="pkg-basic-seo-setup.html" class="font-bold text-brand hover:underline">Open Page →</a>
+                <button type="button" data-download-pdf class="px-3 py-1.5 rounded-lg bg-brand text-white font-semibold cursor-pointer">↓ PDF</button>
               </div>
             </article>
 
-            <article id="mini-ecom" data-package-card data-pkg-category="Start Small · One-Time" data-pkg-title="Silver / Mini E-Commerce Store" data-pkg-timeline="5–10 Days" class="scroll-mt-20 bg-white rounded-2xl border border-slate-200 p-6 flex flex-col">
-              <span class="text-xs font-bold uppercase text-slate-500">Starter Store</span>
-              <h3 class="text-lg font-bold text-slate-900 mt-1">Silver / Mini E-Commerce Store</h3>
-              <div class="my-3">
-                <div class="text-[11px] font-medium text-slate-400">Estimated Price*</div>
-                <div data-pkg-price data-inr="₹8,900 – ₹13,900*" data-usd="$220 – $350*" class="text-2xl font-extrabold text-slate-900">₹8,900 – ₹13,900*</div>
-              </div>
-              <p class="text-xs text-slate-600 mb-3">Entry online store with product catalog, cart, WhatsApp order / payment link for small sellers.</p>
-              <ul class="text-xs text-slate-700 space-y-1.5 flex-grow mb-4">
-                <li>✓ Starter product catalog + cart</li>
-                <li>✓ WhatsApp order or payment link checkout</li>
-                <li>✓ Mobile-ready shopping experience</li>
-              </ul>
-              <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs print:hidden">
-                <button type="button" data-download-pdf class="px-3 py-1.5 rounded-lg bg-brand text-white font-semibold hover:bg-brand-dark cursor-pointer">↓ PDF</button>
-                <div class="flex items-center gap-3">
-                  <button type="button" data-share-hash="#mini-ecom" class="text-slate-600 hover:text-brand font-semibold cursor-pointer">Copy Link</button>
-                  <a href="web-pricing.html#ecommerce" class="font-semibold text-brand hover:underline">E-Commerce →</a>
-                </div>
+            <article data-package-card data-pkg-category="Start Small · Store" data-pkg-title="Mini / Silver E-Commerce Store" data-pkg-timeline="5–10 Days" class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col">
+              <span class="text-xs font-bold uppercase text-slate-500">Starter Online Store</span>
+              <h3 class="text-lg font-bold text-slate-900 mt-1">Mini E-Commerce Store</h3>
+              <div data-pkg-price data-inr="₹8,900 – ₹13,900*" data-usd="$220 – $350*" class="text-2xl font-extrabold text-slate-900 my-3">₹8,900 – ₹13,900*</div>
+              <p class="text-xs text-slate-600 flex-grow mb-4">Product catalog, cart, WhatsApp order / payment link for small sellers.</p>
+              <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs print:hidden">
+                <a href="pkg-ecommerce.html" class="font-bold text-brand hover:underline">Open Page →</a>
+                <button type="button" data-download-pdf class="px-3 py-1.5 rounded-lg bg-brand text-white font-semibold cursor-pointer">↓ PDF</button>
               </div>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- Monthly Micro Retainers -->
-      <section id="monthly-micro" data-pdf-section class="scroll-mt-20 py-8 sm:py-12 bg-white border-y border-slate-200">
+      <section id="entry-monthly" data-pdf-section class="scroll-mt-20 py-8 sm:py-12 bg-white border-t border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-            <div>
-              <h2 class="text-xl sm:text-2xl font-bold text-slate-900">2. Low-Budget Monthly Growth Plans</h2>
-              <p class="text-sm text-slate-600">Simple monthly plans so small businesses stay active on Instagram, Facebook, Google Maps &amp; WhatsApp.</p>
-            </div>
-            <button type="button" data-download-section-pdf data-section-title="Low-Budget Monthly Growth Plans" class="px-3.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700 hover:border-brand hover:text-brand cursor-pointer print:hidden">↓ Section PDF</button>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">2. Low-Budget Monthly Growth Plans</h2>
+            <button type="button" data-download-section-pdf data-section-title="Monthly Starter Plans" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700 cursor-pointer print:hidden">↓ Section PDF</button>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-            <article id="crm-bot-lite" data-package-card data-pkg-category="Start Small · Monthly" data-pkg-title="Basic CRM / Bot Starter" data-pkg-timeline="Monthly Plan" class="scroll-mt-20 bg-slate-50 rounded-2xl border border-slate-200 p-6 flex flex-col">
-              <span class="text-xs font-bold uppercase text-sky-700">Monthly Bot Plan</span>
-              <h3 class="text-lg font-bold text-slate-900 mt-1">Basic CRM / Bot Starter</h3>
-              <div class="my-3">
-                <div class="text-[11px] font-medium text-slate-400">Estimated Price*</div>
-                <div data-pkg-price data-inr="From ₹999* / mo" data-usd="From $25* / mo" class="text-2xl font-extrabold text-slate-900">From ₹999* / mo</div>
-              </div>
-              <p class="text-xs text-slate-600 mb-3">Entry WhatsApp/CRM lead tracker so no customer enquiry gets missed.</p>
-              <ul class="text-xs text-slate-700 space-y-1.5 flex-grow mb-4">
-                <li>✓ Lead tracking &amp; enquiry pipeline</li>
-                <li>✓ Basic WhatsApp reply / follow-up</li>
-              </ul>
-              <div class="pt-3 border-t border-slate-200/70 flex items-center justify-between gap-2 text-xs print:hidden">
-                <button type="button" data-download-pdf class="px-3 py-1.5 rounded-lg bg-brand text-white font-semibold hover:bg-brand-dark cursor-pointer">↓ PDF</button>
-                <button type="button" data-share-hash="#crm-bot-lite" class="text-slate-600 hover:text-brand font-semibold cursor-pointer">Copy Link</button>
+            <article data-package-card data-pkg-category="Start Small · Monthly Social" data-pkg-title="SMO Basic Starter Plan (FB + IG)" data-pkg-timeline="Monthly · 1 Post/Wk Each" class="bg-emerald-50/50 rounded-2xl border-2 border-emerald-400 p-6 flex flex-col">
+              <span class="text-xs font-bold uppercase text-emerald-800">Lowest Monthly Social</span>
+              <h3 class="text-lg font-bold text-slate-900 mt-1">SMO Starter Plan</h3>
+              <div data-pkg-price data-inr="₹3,000* / mo" data-usd="$75* / mo" class="text-2xl font-extrabold text-emerald-800 my-3">₹3,000* / mo</div>
+              <p class="text-xs text-slate-600 flex-grow mb-4">FB &amp; IG: 1 post/week each (4/mo), 2 stories/mo, 4 creatives &amp; monthly report.</p>
+              <div class="pt-3 border-t border-emerald-200/70 flex items-center justify-between text-xs print:hidden">
+                <a href="pkg-smo-starter.html" class="font-bold text-emerald-800 hover:underline">Open Page →</a>
+                <button type="button" data-download-pdf class="px-3 py-1.5 rounded-lg bg-brand text-white font-semibold cursor-pointer">↓ PDF</button>
               </div>
             </article>
 
-            <article id="smm-silver" data-package-card data-pkg-category="Start Small · Monthly Social Media" data-pkg-title="SMM Silver Package" data-pkg-timeline="Monthly Retainer" class="scroll-mt-20 relative bg-white rounded-2xl border-2 border-brand p-6 shadow-sm flex flex-col">
-              <span class="absolute -top-3 right-5 px-2.5 py-0.5 rounded-full bg-brand text-white text-[10px] font-bold uppercase">Popular Entry</span>
-              <span class="text-xs font-bold uppercase text-brand">Monthly Social Media</span>
+            <article data-package-card data-pkg-category="Start Small · Monthly Social" data-pkg-title="SMM Silver Package (12 Posts + 2 Reels)" data-pkg-timeline="Monthly Retainer" class="bg-slate-50 rounded-2xl border border-slate-200 p-6 flex flex-col">
+              <span class="text-xs font-bold uppercase text-brand">Monthly Social + Reels</span>
               <h3 class="text-lg font-bold text-slate-900 mt-1">SMM Silver Package</h3>
-              <div class="my-3">
-                <div class="text-[11px] font-medium text-slate-400">Estimated Price*</div>
-                <div data-pkg-price data-inr="₹5,999* / mo" data-usd="$149* / mo" class="text-2xl font-extrabold text-brand">₹5,999* / mo</div>
-              </div>
-              <ul class="text-xs text-slate-700 space-y-1.5 flex-grow mb-4">
-                <li>✓ Instagram &amp; Facebook management</li>
-                <li>✓ 12 static posts + 2 Reels/month</li>
-                <li>✓ Captions, hashtags &amp; monthly report</li>
-              </ul>
-              <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs print:hidden">
-                <button type="button" data-download-pdf class="px-3 py-1.5 rounded-lg bg-brand text-white font-semibold hover:bg-brand-dark cursor-pointer">↓ PDF</button>
-                <button type="button" data-share-hash="#smm-silver" class="text-slate-600 hover:text-brand font-semibold cursor-pointer">Copy Link</button>
+              <div data-pkg-price data-inr="₹5,999* / mo" data-usd="$149* / mo" class="text-2xl font-extrabold text-brand my-3">₹5,999* / mo</div>
+              <p class="text-xs text-slate-600 flex-grow mb-4">IG &amp; FB: 12 static posts + 2 Reels/month, captions, hashtags &amp; report.</p>
+              <div class="pt-3 border-t border-slate-200 flex items-center justify-between text-xs print:hidden">
+                <a href="pkg-smo-starter.html" class="font-bold text-brand hover:underline">Open Page →</a>
+                <button type="button" data-download-pdf class="px-3 py-1.5 rounded-lg bg-brand text-white font-semibold cursor-pointer">↓ PDF</button>
               </div>
             </article>
 
-            <article id="flat-meta-ads" data-package-card data-pkg-category="Start Small · Monthly Ads" data-pkg-title="Flat-Fee Meta Ads" data-pkg-timeline="Monthly Retainer" data-pkg-note="Ad spend paid directly to Meta (starts from Rs. 300/day)." class="scroll-mt-20 bg-slate-50 rounded-2xl border border-slate-200 p-6 flex flex-col">
+            <article data-package-card data-pkg-category="Start Small · Monthly Ads" data-pkg-title="Flat-Fee Meta Ads" data-pkg-timeline="Monthly · Ad spend separate" class="bg-slate-50 rounded-2xl border border-slate-200 p-6 flex flex-col">
               <span class="text-xs font-bold uppercase text-indigo-700">No Lock-In Ads</span>
               <h3 class="text-lg font-bold text-slate-900 mt-1">Flat-Fee Meta Ads</h3>
-              <div class="my-3">
-                <div class="text-[11px] font-medium text-slate-400">Estimated Price*</div>
-                <div data-pkg-price data-inr="₹6,000* / mo" data-usd="$150* / mo" class="text-2xl font-extrabold text-slate-900">₹6,000* / mo</div>
-              </div>
-              <p class="text-xs text-slate-600 mb-3">FB &amp; Instagram lead ads setup + management. Ad spend paid directly to Meta (<span data-inr="from ₹300/day" data-usd="from $5/day">from ₹300/day</span>).</p>
-              <ul class="text-xs text-slate-700 space-y-1.5 flex-grow mb-4">
-                <li>✓ Campaign &amp; lead form setup</li>
-                <li>✓ Pixel tracking &amp; monthly report</li>
-              </ul>
-              <div class="pt-3 border-t border-slate-200/70 flex items-center justify-between gap-2 text-xs print:hidden">
-                <button type="button" data-download-pdf class="px-3 py-1.5 rounded-lg bg-brand text-white font-semibold hover:bg-brand-dark cursor-pointer">↓ PDF</button>
-                <button type="button" data-share-hash="#flat-meta-ads" class="text-slate-600 hover:text-brand font-semibold cursor-pointer">Copy Link</button>
+              <div data-pkg-price data-inr="₹6,000* / mo" data-usd="$150* / mo" class="text-2xl font-extrabold text-slate-900 my-3">₹6,000* / mo</div>
+              <p class="text-xs text-slate-600 flex-grow mb-4">FB &amp; IG lead ads management (<span data-inr="ad spend from ₹300/day" data-usd="ad spend from $5/day">ad spend from ₹300/day</span> separate).</p>
+              <div class="pt-3 border-t border-slate-200 flex items-center justify-between text-xs print:hidden">
+                <a href="pkg-meta-ads.html" class="font-bold text-brand hover:underline">Open Page →</a>
+                <button type="button" data-download-pdf class="px-3 py-1.5 rounded-lg bg-brand text-white font-semibold cursor-pointer">↓ PDF</button>
               </div>
             </article>
 
-            <article id="brand-pro-micro" data-package-card data-pkg-category="Start Small · 4-in-1 Bundle" data-pkg-title="Brand Marketing Pro" data-pkg-timeline="Monthly Retainer" class="scroll-mt-20 bg-slate-50 rounded-2xl border border-slate-200 p-6 flex flex-col">
+            <article data-package-card data-pkg-category="Start Small · Monthly Bundle" data-pkg-title="Brand Marketing Pro (4-in-1)" data-pkg-timeline="Monthly Retainer" class="bg-slate-50 rounded-2xl border border-slate-200 p-6 flex flex-col">
               <span class="text-xs font-bold uppercase text-emerald-700">4-in-1 Small Business</span>
               <h3 class="text-lg font-bold text-slate-900 mt-1">Brand Marketing Pro</h3>
-              <div class="my-3">
-                <div class="text-[11px] font-medium text-slate-400">Estimated Price*</div>
-                <div data-pkg-price data-inr="₹9,999* / mo" data-usd="$225* / mo" class="text-2xl font-extrabold text-slate-900">₹9,999* / mo</div>
-              </div>
-              <p class="text-xs text-slate-600 mb-3">IG &amp; FB management + Meta marketing + Google Business Profile (GBP) + Website care.</p>
-              <ul class="text-xs text-slate-700 space-y-1.5 flex-grow mb-4">
-                <li>✓ Instagram &amp; Facebook + Meta ads support</li>
-                <li>✓ Google Maps (GBP) + Website maintenance</li>
-              </ul>
-              <div class="pt-3 border-t border-slate-200/70 flex items-center justify-between gap-2 text-xs print:hidden">
-                <button type="button" data-download-pdf class="px-3 py-1.5 rounded-lg bg-brand text-white font-semibold hover:bg-brand-dark cursor-pointer">↓ PDF</button>
-                <button type="button" data-share-hash="#brand-pro-micro" class="text-slate-600 hover:text-brand font-semibold cursor-pointer">Copy Link</button>
+              <div data-pkg-price data-inr="₹9,999* / mo" data-usd="$225* / mo" class="text-2xl font-extrabold text-slate-900 my-3">₹9,999* / mo</div>
+              <p class="text-xs text-slate-600 flex-grow mb-4">IG &amp; FB management + Meta marketing + Google Maps (GBP) + Website care.</p>
+              <div class="pt-3 border-t border-slate-200 flex items-center justify-between text-xs print:hidden">
+                <a href="marketing-pricing.html" class="font-bold text-brand hover:underline">See Plans →</a>
+                <button type="button" data-download-pdf class="px-3 py-1.5 rounded-lg bg-brand text-white font-semibold cursor-pointer">↓ PDF</button>
               </div>
             </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- Clear Cross-Links for Next Steps -->
-      <section id="next-steps" class="scroll-mt-20 py-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-            <div>
-              <h2 class="text-xl font-bold">Looking for Larger Growth or Custom Packages?</h2>
-              <p class="text-sm text-slate-300 mt-1">Explore full service sheets below, or visit <a href="https://growautoai.com/" target="_blank" rel="noopener" class="text-emerald-400 font-semibold hover:underline">growautoai.com</a> if you have any questions.</p>
-            </div>
-            <div class="flex flex-wrap gap-2 print:hidden">
-              <a href="web-pricing.html" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold">Websites →</a>
-              <a href="ai-pricing.html" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold">AI &amp; Bots →</a>
-              <a href="marketing-pricing.html" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold">Social &amp; Ads →</a>
-              <a href="seo-pricing.html" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold">Google &amp; SEO →</a>
-              <a href="addons-pricing.html" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold">Add-Ons →</a>
-            </div>
           </div>
         </div>
       </section>
     </main>
 
-    <footer class="bg-slate-900 text-slate-300 py-8 border-t border-slate-800 print:hidden">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
-        <span>© 2026 GrowAutoAi · <a href="https://growautoai.com/" target="_blank" rel="noopener" class="text-emerald-400 hover:underline">growautoai.com</a></span>
-        <div class="flex flex-wrap justify-center gap-4 text-slate-400">
-          <a href="index.html" class="hover:text-white">All Prices</a>
-          <a href="starter-packs.html" class="text-white font-semibold">Start Small</a>
-          <a href="web-pricing.html" class="hover:text-white">Websites</a>
-          <a href="ai-pricing.html" class="hover:text-white">AI &amp; Bots</a>
-          <a href="marketing-pricing.html" class="hover:text-white">Social &amp; Ads</a>
-          <a href="seo-pricing.html" class="hover:text-white">Google &amp; SEO</a>
-          <a href="addons-pricing.html" class="hover:text-white">Add-Ons</a>
-        </div>
-      </div>
-    </footer>
+    <script>GrowLayout.renderFooter("starter-packs.html");</script>
   </body>
 </html>

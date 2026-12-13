@@ -1,16 +1,10 @@
 // GrowAutoAi Price & Packages Shared Controller
-const GROW_CONFIG = {
-  brandName: "GrowAutoAi",
-  mainSiteUrl: "https://growautoai.com/",
-  locations: "Ahmedabad, India · Australia · Worldwide"
-};
-
 document.addEventListener("DOMContentLoaded", () => {
   const params = new URLSearchParams(window.location.search);
   const currentFile =
     window.location.pathname.split("/").pop() || "index.html";
 
-  // 1. Toast helper
+  // 1. Toast notification helper
   let toastTimer = null;
   const toastEl = document.createElement("div");
   toastEl.className =
@@ -149,17 +143,48 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", () => applyCurrency(btn.dataset.currencyBtn));
   });
 
-  // 4. Inject Mobile App Bottom Navigation & "More" Slide-Up Sheet
+  // 4. Inject Mobile App Bottom Navigation Bar + "More" Slide-Up Sheet
   const injectMobileAppShell = () => {
     if (document.querySelector("[data-mobile-bottom-nav]")) return;
 
-    const isActive = (file) => currentFile === file;
-    const morePages = [
-      "marketing-pricing.html",
-      "seo-pricing.html",
-      "addons-pricing.html"
+    const aiGroup = [
+      "ai-pricing.html",
+      "pkg-whatsapp-automation.html",
+      "pkg-ai-workflows.html",
+      "pkg-whatsapp-ai-agent.html",
+      "pkg-ai-voice.html",
+      "pkg-custom-crm-rag.html"
     ];
-    const isMoreActive = morePages.includes(currentFile);
+    const socialGroup = [
+      "marketing-pricing.html",
+      "pkg-smo-starter.html",
+      "pkg-smo-multiplatform.html",
+      "pkg-smm-growth-scale.html",
+      "pkg-meta-ads.html",
+      "pkg-google-ads.html"
+    ];
+    const webGroup = [
+      "web-pricing.html",
+      "pkg-starter-website.html",
+      "pkg-wordpress-pwa.html",
+      "pkg-growth-cms.html",
+      "pkg-ecommerce.html",
+      "pkg-saas-webapp.html",
+      "pkg-mobile-app.html"
+    ];
+    const moreGroup = [
+      "starter-packs.html",
+      "seo-pricing.html",
+      "addons-pricing.html",
+      "pkg-basic-seo-setup.html",
+      "pkg-monthly-seo.html"
+    ];
+
+    const isHome = currentFile === "index.html";
+    const isAi = aiGroup.includes(currentFile);
+    const isSocial = socialGroup.includes(currentFile);
+    const isWeb = webGroup.includes(currentFile);
+    const isMore = moreGroup.includes(currentFile);
 
     const tabClass = (active) =>
       active
@@ -174,31 +199,31 @@ document.addEventListener("DOMContentLoaded", () => {
 
     nav.innerHTML = `
       <div class="grid grid-cols-5 max-w-lg mx-auto text-[11px]">
-        <a href="index.html" class="${tabClass(isActive("index.html"))}">
+        <a href="index.html" class="${tabClass(isHome)}">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/>
           </svg>
           <span>All</span>
         </a>
-        <a href="starter-packs.html" class="${tabClass(isActive("starter-packs.html"))}">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-          </svg>
-          <span>Starter</span>
-        </a>
-        <a href="web-pricing.html" class="${tabClass(isActive("web-pricing.html"))}">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 6a2 2 0 012-2h14a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V6zm5 14h8"/>
-          </svg>
-          <span>Websites</span>
-        </a>
-        <a href="ai-pricing.html" class="${tabClass(isActive("ai-pricing.html"))}">
+        <a href="ai-pricing.html" class="${tabClass(isAi)}">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3v2.25M14.25 3v2.25M4.5 9.75h15v6.75a2.25 2.25 0 01-2.25 2.25h-10.5A2.25 2.25 0 014.5 16.5V9.75zM9 13.5h.008v.008H9V13.5zm6 0h.008v.008H15V13.5z"/>
           </svg>
           <span>AI &amp; Bots</span>
         </a>
-        <button type="button" data-open-more-sheet class="${tabClass(isMoreActive)} cursor-pointer">
+        <a href="marketing-pricing.html" class="${tabClass(isSocial)}">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 01.865-.501 48.172 48.172 0 003.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z"/>
+          </svg>
+          <span>Social</span>
+        </a>
+        <a href="web-pricing.html" class="${tabClass(isWeb)}">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 6a2 2 0 012-2h14a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V6zm5 14h8"/>
+          </svg>
+          <span>Web &amp; Apps</span>
+        </a>
+        <button type="button" data-open-more-sheet class="${tabClass(isMore)} cursor-pointer">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
@@ -213,7 +238,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "hidden lg:hidden fixed inset-0 z-60 flex-col justify-end bg-slate-900/50 backdrop-blur-[1px] print:hidden";
 
     const sheetLinkClass = (file) =>
-      isActive(file)
+      currentFile === file
         ? "flex items-center justify-between px-3.5 py-3 rounded-xl bg-brand-soft text-brand font-bold text-sm"
         : "flex items-center justify-between px-3.5 py-3 rounded-xl bg-slate-50 text-slate-800 hover:bg-slate-100 font-medium text-sm";
 
@@ -222,23 +247,23 @@ document.addEventListener("DOMContentLoaded", () => {
       <div class="bg-white rounded-t-3xl p-5 pb-7 shadow-2xl max-h-[85vh] overflow-y-auto space-y-4">
         <div class="flex items-center justify-between">
           <div>
-            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">More Price Categories &amp; Tools</div>
-            <div class="text-base font-bold text-slate-900">GrowAutoAi Price Menu</div>
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">More Categories &amp; Tools</div>
+            <div class="text-base font-bold text-slate-900">GrowAutoAi Menu</div>
           </div>
           <button type="button" data-close-more-sheet aria-label="Close Menu" class="w-9 h-9 rounded-full bg-slate-100 text-slate-700 font-bold flex items-center justify-center cursor-pointer">✕</button>
         </div>
 
         <div class="space-y-2">
-          <a href="marketing-pricing.html" class="${sheetLinkClass("marketing-pricing.html")}">
-            <span>Social Media, Meta &amp; Google Ads</span>
+          <a href="starter-packs.html" class="${sheetLinkClass("starter-packs.html")}">
+            <span>Start Small / Trial Packs (From ₹599*)</span>
             <span class="text-xs text-slate-400">→</span>
           </a>
           <a href="seo-pricing.html" class="${sheetLinkClass("seo-pricing.html")}">
-            <span>Google Maps, SEO &amp; AI Search</span>
+            <span>Google Maps, Basic SEO &amp; Monthly SEO</span>
             <span class="text-xs text-slate-400">→</span>
           </a>
           <a href="addons-pricing.html" class="${sheetLinkClass("addons-pricing.html")}">
-            <span>Single Tasks, Add-Ons &amp; Terms</span>
+            <span>Logo, Single Tasks, Gateways &amp; Terms</span>
             <span class="text-xs text-slate-400">→</span>
           </a>
         </div>
@@ -246,7 +271,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <div class="pt-3 border-t border-slate-100 space-y-3">
           <div>
             <label for="mobile-client-name" class="block text-xs font-semibold text-slate-700 mb-1">Client Name for PDFs (Optional)</label>
-            <input id="mobile-client-name" data-client-input type="text" placeholder="e.g. Patel Dental Clinic" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white" />
+            <input id="mobile-client-name" data-client-input type="text" placeholder="e.g. Patel Clinic" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white" />
           </div>
 
           <div class="grid grid-cols-2 gap-2.5">
@@ -254,9 +279,10 @@ document.addEventListener("DOMContentLoaded", () => {
             <button type="button" data-copy-current-link class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-800 text-xs font-semibold cursor-pointer">Copy Page Link</button>
           </div>
 
-          <a href="https://growautoai.com/" target="_blank" rel="noopener" class="block text-center w-full py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold">
-            Visit Main Website (growautoai.com)
-          </a>
+          <div class="grid grid-cols-2 gap-2.5">
+            <a href="https://wa.me/918488075196" target="_blank" rel="noopener" class="text-center px-3 py-2.5 rounded-xl bg-accent text-white text-xs font-bold">WhatsApp Chat</a>
+            <a href="https://growautoai.com/" target="_blank" rel="noopener" class="text-center px-3 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold">growautoai.com</a>
+          </div>
         </div>
       </div>
     `;
@@ -266,7 +292,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const footer = document.querySelector("footer");
     if (footer) {
-      footer.classList.add("pb-24", "lg:pb-10");
+      footer.classList.add("pb-24", "lg:pb-9");
     }
 
     const openBtn = nav.querySelector("[data-open-more-sheet]");
@@ -280,7 +306,11 @@ document.addEventListener("DOMContentLoaded", () => {
     if (closeBtn) closeBtn.addEventListener("click", closeSheet);
     if (backdrop) backdrop.addEventListener("click", closeSheet);
     sheet.addEventListener("click", (ev) => {
-      if (ev.target.closest("button[data-download-page-pdf], button[data-copy-current-link]")) {
+      if (
+        ev.target.closest(
+          "button[data-download-page-pdf], button[data-copy-current-link]"
+        )
+      ) {
         closeSheet();
       }
     });
@@ -288,7 +318,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   injectMobileAppShell();
 
-  // Bind client inputs (desktop toolbar + mobile sheet)
   document.querySelectorAll("[data-client-input]").forEach((inp) => {
     inp.addEventListener("input", (e) => {
       applyClientName(e.target.value);
@@ -296,17 +325,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 5. Legacy mobile menu toggle (if present)
-  const menuToggle = document.querySelector("[data-menu-toggle]");
-  const mobileMenu = document.querySelector("[data-mobile-menu]");
-  if (menuToggle && mobileMenu) {
-    menuToggle.addEventListener("click", () => {
-      const isHidden = mobileMenu.classList.toggle("hidden");
-      menuToggle.setAttribute("aria-expanded", String(!isHidden));
-    });
-  }
-
-  // 6. Delegated clicks for Copy Link & Branded PDF Download
+  // 5. Delegated clicks for Copy Link & Branded PDF Download
   document.addEventListener("click", async (e) => {
     const copyCurrentBtn = e.target.closest("[data-copy-current-link]");
     if (copyCurrentBtn) {
@@ -331,13 +350,19 @@ document.addEventListener("DOMContentLoaded", () => {
         url.searchParams.delete("client");
       }
       url.hash = shareHashBtn.dataset.shareHash;
-      copyToClipboard(url.toString(), shareHashBtn, "Direct package link copied!");
+      copyToClipboard(
+        url.toString(),
+        shareHashBtn,
+        "Direct package link copied!"
+      );
       return;
     }
 
     const pkgPdfBtn = e.target.closest("[data-download-pdf]");
     if (pkgPdfBtn) {
-      const card = pkgPdfBtn.closest("[data-package-card]");
+      const card =
+        pkgPdfBtn.closest("[data-package-card]") ||
+        document.querySelector("main[data-package-card]");
       if (!card || !window.GrowPDF) {
         window.print();
         return;
@@ -380,8 +405,21 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    const pagePdfBtn = e.target.closest("[data-download-page-pdf], [data-print-pdf]");
+    const pagePdfBtn = e.target.closest(
+      "[data-download-page-pdf], [data-print-pdf]"
+    );
     if (pagePdfBtn) {
+      const singleMain = document.querySelector("main[data-package-card]");
+      if (singleMain && window.GrowPDF) {
+        showToast("Preparing package PDF...");
+        const file = await window.GrowPDF.downloadPackagePDF(singleMain, {
+          currency: activeCurrency,
+          clientName: activeClientName
+        });
+        if (file) showToast("Downloaded " + file);
+        return;
+      }
+
       const cards = Array.from(
         document.querySelectorAll("main [data-package-card]:not([data-pdf-skip])")
       );
@@ -401,7 +439,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // 7. Quick Client Price Link Builder (on index.html)
+  // 6. Quick Client Price Link Builder (on index.html)
   const builderForm = document.querySelector("[data-link-builder]");
   const builderOutput = document.querySelector("[data-generated-link]");
   const builderCopyBtn = document.querySelector("[data-copy-generated-link]");
@@ -432,7 +470,11 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     if (builderCopyBtn && builderOutput) {
       builderCopyBtn.addEventListener("click", () =>
-        copyToClipboard(builderOutput.value, builderCopyBtn, "Client link copied!")
+        copyToClipboard(
+          builderOutput.value,
+          builderCopyBtn,
+          "Client link copied!"
+        )
       );
     }
   }

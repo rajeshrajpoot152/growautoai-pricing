@@ -94,3 +94,29 @@
 - **Pricing Comparison Graphics / Carousels** (for Instagram, LinkedIn, WhatsApp PDFs)
 - **One-Page Service Rate Cards** (Web, AI Automation, SMM/Ads, SEO/GEO)
 - **Industry Website & Landing Page Templates** (Clinics, Real Estate, E-Commerce, Coaching, Manufacturing, SaaS)
+
+---
+
+## 7. Direct Field Proposal Rates & Weekly/Monthly Deliverables (From Sample PDFs)
+
+> **Agency Contact Signature:** Rajesh Kumar Rajpoot | `+91 8488075196` | `rajeshrshiv@gmail.com` | `https://growautoai.com/`
+
+### A. Social Media Optimization (SMO) — Weekly & Monthly Breakdown
+| Package | Price (INR) | Platforms | Posts / Week | Reels / Month | Stories & Reports |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **SMO Starter** | **₹3,000/mo** | 2 (FB & IG) | 1/week/platform (4/mo each) | — (4 static creatives/mo) | 2 stories/mo + Monthly report |
+| **SMM Silver** | **₹5,999/mo** | 2 (FB & IG) | ~3/week total | 2 Reels/mo | 12 posts + monthly report |
+| **SMO Basic (5 Platforms)** | **₹10,000/mo** | 5 (FB, IG, X, LinkedIn, Pinterest) | **2/week** per platform | **4 Reels/mo** | Stories 2x/wk + Monthly report + **1 Call/mo** |
+| **SMO Advanced (5 Platforms)** | **₹15,000/mo** | 5 (FB, IG, X, LinkedIn, Pinterest) | **4/week** per platform | **6 Reels/mo** | Daily stories + Platform report + **2 Calls/mo** |
+| **Monthly Digital Marketing & SEO** | **₹20,000/mo** | Multi-channel | Ongoing weekly execution | Ongoing | **Weekly reports + Monthly reports** |
+
+### B. Modular Field Packages & Client-Paid Exclusions
+- **Logo Design:** **₹1,000** (5–8 design options, Vector + PSD handover).
+- **WordPress + PWA Website:** **₹15,000** (15 pages included, ₹1,000/extra page, 15 design options, PWA home-screen shortcut, 5 categories × 10 products initial setup + training).
+- **Custom Niche WordPress (e.g., Real Estate):** **₹20,000** (50% advance / 50% completion, custom pages, downloadable brochures, SEO foundation).
+- **Payment Gateway Integration:** **₹3,000** (separate from website dev).
+- **WhatsApp Business Automation Setup:** **₹8,000** (WhatsApp Business API setup, chatbot/auto-reply, basic CRM, campaign messaging; Meta API/CRM subscription + fresh/deleted phone number provided by client).
+- **Website Basic SEO Setup (One-Time):** **₹6,000** (Google Business Profile, Google Maps, Google Analytics, Search Console, Meta Pixel tracking).
+- **Mobile App Development (Android & iOS):** **₹75,000 – ₹4,00,000+** (`$1,800 – $10,000+` global) — cross-platform React Native/Flutter or custom native apps with API/admin backend.
+- **Client-Paid Pass-Throughs:** Domain & Hosting (~₹899/yr `.in` domain, ~₹1,908/yr starter hosting), WhatsApp API/CRM subscriptions, and Paid Ad Spend.
+- **Honest Growth Rule:** No fake follower/like guarantees; organic SEO & social growth builds steadily over time.
