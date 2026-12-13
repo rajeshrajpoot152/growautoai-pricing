@@ -351,6 +351,39 @@ document.addEventListener("DOMContentLoaded", () => {
 
   injectMobileAppShell();
 
+  // 5b. Left Slide-Out Mobile App Drawer Controller
+  const drawer = document.querySelector("[data-mobile-drawer]");
+  if (drawer) {
+    const closeDrawer = () => {
+      drawer.classList.remove("is-open");
+      document.body.style.overflow = "";
+    };
+    const openDrawer = () => {
+      drawer.classList.add("is-open");
+      document.body.style.overflow = "hidden";
+    };
+    document.querySelectorAll("[data-open-drawer]").forEach((btn) =>
+      btn.addEventListener("click", openDrawer)
+    );
+    drawer.querySelectorAll("[data-close-drawer], [data-drawer-backdrop]").forEach((el) =>
+      el.addEventListener("click", closeDrawer)
+    );
+    drawer.addEventListener("click", (ev) => {
+      if (
+        ev.target.closest(
+          "a, button[data-download-page-pdf], button[data-copy-current-link]"
+        )
+      ) {
+        closeDrawer();
+      }
+    });
+    document.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape" && drawer.classList.contains("is-open")) {
+        closeDrawer();
+      }
+    });
+  }
+
   document.querySelectorAll("[data-client-input]").forEach((inp) => {
     inp.addEventListener("input", (e) => {
       applyClientName(e.target.value);
