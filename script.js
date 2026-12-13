@@ -62,7 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const copyToClipboard = async (text, btn, successMsg) => {
     try {
       await navigator.clipboard.writeText(text);
-      if (btn) {
+      if (btn && !btn.hasAttribute("aria-label")) {
         const labelEl = btn.querySelector("[data-btn-label]") || btn;
         const prev = labelEl.textContent;
         labelEl.textContent = "Copied!";
@@ -119,8 +119,8 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll("[data-tax-note]").forEach((el) => {
       el.textContent =
         activeCurrency === "usd"
-          ? "International Estimated Pricing (USD · No Indian GST)"
-          : "India Estimated Pricing (INR · +18% GST applicable)";
+          ? "USD · *Flexible estimates (No Indian GST)"
+          : "INR · *Flexible estimates (+18% GST applicable)";
     });
 
     document.querySelectorAll("[data-currency-btn]").forEach((btn) => {
@@ -143,7 +143,40 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", () => applyCurrency(btn.dataset.currencyBtn));
   });
 
-  // 4. Inject Mobile App Bottom Navigation Bar + "More" Slide-Up Sheet
+  // 4. Interactive Category Tabs (on index.html Package Finder)
+  document.querySelectorAll("[data-tab-group]").forEach((group) => {
+    const buttons = group.querySelectorAll("[data-tab-btn]");
+    const items = group.querySelectorAll("[data-tab-cats]");
+
+    const setTab = (tabKey) => {
+      buttons.forEach((btn) => {
+        const active = btn.dataset.tabBtn === tabKey;
+        btn.setAttribute("aria-pressed", String(active));
+        if (active) {
+          btn.classList.add("bg-brand", "text-white", "border-brand");
+          btn.classList.remove("bg-white", "text-slate-700", "border-slate-200");
+        } else {
+          btn.classList.remove("bg-brand", "text-white", "border-brand");
+          btn.classList.add("bg-white", "text-slate-700", "border-slate-200");
+        }
+      });
+
+      items.forEach((item) => {
+        const cats = (item.dataset.tabCats || "").split(/\s+/);
+        const visible = tabKey === "all" || cats.includes(tabKey);
+        item.classList.toggle("hidden", !visible);
+      });
+    };
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => setTab(btn.dataset.tabBtn));
+    });
+
+    const initial = group.dataset.tabDefault || "popular";
+    setTab(initial);
+  });
+
+  // 5. Inject Mobile App Bottom Navigation Bar + "More" Slide-Up Sheet
   const injectMobileAppShell = () => {
     if (document.querySelector("[data-mobile-bottom-nav]")) return;
 
@@ -248,7 +281,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <div class="flex items-center justify-between">
           <div>
             <div class="text-xs font-bold uppercase tracking-wider text-slate-400">More Categories &amp; Tools</div>
-            <div class="text-base font-bold text-slate-900">GrowAutoAi Menu</div>
+            <div class="text-base font-bold text-slate-900">Service Menu</div>
           </div>
           <button type="button" data-close-more-sheet aria-label="Close Menu" class="w-9 h-9 rounded-full bg-slate-100 text-slate-700 font-bold flex items-center justify-center cursor-pointer">✕</button>
         </div>
@@ -292,7 +325,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const footer = document.querySelector("footer");
     if (footer) {
-      footer.classList.add("pb-24", "lg:pb-9");
+      footer.classList.add("pb-24", "lg:pb-8");
     }
 
     const openBtn = nav.querySelector("[data-open-more-sheet]");
@@ -325,7 +358,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 5. Delegated clicks for Copy Link & Branded PDF Download
+  // 6. Delegated clicks for Copy Link, WhatsApp Share & Branded PDF Download
   document.addEventListener("click", async (e) => {
     const copyCurrentBtn = e.target.closest("[data-copy-current-link]");
     if (copyCurrentBtn) {
@@ -389,8 +422,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const msgLines = [
         `*GrowAutoAi — ${pkgLabel}*`,
-        pkgPrice ? `Estimated Price*: ${pkgPrice}` : "",
-        `View full package & download PDF:`,
+        pkgPrice ? `Indicative Price*: ${pkgPrice}` : "",
+        `View package details & download PDF:`,
         url.toString()
       ].filter(Boolean);
 
@@ -471,7 +504,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const pageTitle = h1 ? h1.textContent.trim() : document.title;
 
       if (cards.length > 0 && window.GrowPDF) {
-        showToast("Preparing full price sheet PDF...");
+        showToast("Preparing full rate card PDF...");
         const file = await window.GrowPDF.downloadCollectionPDF(cards, pageTitle, {
           currency: activeCurrency,
           clientName: activeClientName
@@ -483,7 +516,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // 6. Quick Client Price Link Builder (on index.html)
+  // 7. Quick Client Price Link Builder (on index.html)
   const builderForm = document.querySelector("[data-link-builder]");
   const builderOutput = document.querySelector("[data-generated-link]");
   const builderCopyBtn = document.querySelector("[data-copy-generated-link]");
