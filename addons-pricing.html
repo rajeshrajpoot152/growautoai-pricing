@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow, noarchive" />
     <meta name="googlebot" content="noindex, nofollow" />
-    <title>Single Tasks, A La Carte Add-Ons &amp; Terms — GrowAutoAi</title>
+    <title>Single Tasks, Add-Ons &amp; Terms — GrowAutoAi</title>
+    <link rel="stylesheet" href="styles.css" />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <style type="text/tailwindcss">
       @theme {
@@ -15,121 +16,219 @@
         --color-accent: #43b02a;
       }
     </style>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js" defer></script>
+    <script src="pdf-generator.js" defer></script>
     <script src="script.js" defer></script>
   </head>
   <body class="bg-slate-50 text-slate-900 antialiased">
-    <div data-client-banner class="hidden bg-brand text-white text-sm py-2 px-4 text-center font-medium">
-      Price Sheet Prepared for <span data-client-name class="font-bold underline decoration-white/60">Client</span> ·
-      <span data-tax-note class="opacity-90">India Pricing (INR · +18% GST applicable)</span>
+    <div data-client-banner class="hidden bg-brand text-white text-xs sm:text-sm py-2 px-4 text-center font-medium">
+      Estimate Prepared for <span data-client-name class="font-bold underline decoration-white/60">Client</span> ·
+      <span data-tax-note class="opacity-90">India Estimated Pricing (INR · +18% GST applicable)</span>
     </div>
 
     <div class="hidden print:flex items-center justify-between border-b border-slate-300 pb-4 mb-6 px-4 pt-4">
       <img src="logo.webp" alt="GrowAutoAi" class="h-9 w-auto" />
       <div class="text-right text-xs text-slate-600">
-        <div class="font-bold text-slate-900 text-sm">Single Tasks, Add-Ons &amp; Payment Terms</div>
-        <div>Main Website: https://growautoai.com/ · <span data-tax-note>India Pricing (INR · +18% GST)</span></div>
+        <div class="font-bold text-slate-900 text-sm">Single Tasks, Add-Ons &amp; Billing Terms*</div>
+        <div>Main Website: https://growautoai.com/ · <span data-tax-note>India Estimated Pricing (INR · +18% GST)</span></div>
       </div>
     </div>
 
     <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 print:hidden">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center justify-between h-16 gap-3">
-          <a href="index.html" class="flex items-center gap-2 shrink-0">
+        <div class="flex items-center justify-between h-14 lg:h-16 gap-3">
+          <a href="index.html" class="flex items-center shrink-0">
             <img src="logo.webp" alt="GrowAutoAi" class="h-7 sm:h-8 w-auto object-contain" />
           </a>
 
-          <nav aria-label="Price Pages Navigation" class="hidden xl:flex items-center gap-1">
-            <a href="index.html" class="px-2.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition">All Prices</a>
-            <a href="starter-packs.html" class="px-2.5 py-2 rounded-lg text-sm font-medium text-emerald-700 hover:bg-emerald-50 transition">Start Small</a>
-            <a href="web-pricing.html" class="px-2.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition">Websites</a>
-            <a href="ai-pricing.html" class="px-2.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition">AI &amp; Bots</a>
-            <a href="marketing-pricing.html" class="px-2.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition">Social &amp; Ads</a>
-            <a href="seo-pricing.html" class="px-2.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition">Google &amp; SEO</a>
-            <a href="addons-pricing.html" class="px-2.5 py-2 rounded-lg text-sm font-semibold bg-brand-soft text-brand">Add-Ons</a>
+          <nav aria-label="Price Pages Navigation" class="hidden lg:flex items-center gap-0.5 xl:gap-1 whitespace-nowrap">
+            <a href="index.html" class="px-2.5 py-1.5 rounded-lg text-[13px] font-medium text-slate-600 hover:bg-slate-100 transition whitespace-nowrap">All Prices</a>
+            <a href="starter-packs.html" class="px-2.5 py-1.5 rounded-lg text-[13px] font-semibold text-emerald-700 hover:bg-emerald-50 transition whitespace-nowrap">Start Small</a>
+            <a href="web-pricing.html" class="px-2.5 py-1.5 rounded-lg text-[13px] font-medium text-slate-600 hover:bg-slate-100 transition whitespace-nowrap">Websites</a>
+            <a href="ai-pricing.html" class="px-2.5 py-1.5 rounded-lg text-[13px] font-medium text-slate-600 hover:bg-slate-100 transition whitespace-nowrap">AI &amp; Bots</a>
+            <a href="marketing-pricing.html" class="px-2.5 py-1.5 rounded-lg text-[13px] font-medium text-slate-600 hover:bg-slate-100 transition whitespace-nowrap">Social &amp; Ads</a>
+            <a href="seo-pricing.html" class="px-2.5 py-1.5 rounded-lg text-[13px] font-medium text-slate-600 hover:bg-slate-100 transition whitespace-nowrap">Google &amp; SEO</a>
+            <a href="addons-pricing.html" class="px-2.5 py-1.5 rounded-lg text-[13px] font-semibold bg-brand-soft text-brand whitespace-nowrap">Add-Ons</a>
           </nav>
 
-          <div class="flex items-center gap-2">
-            <div class="inline-flex items-center bg-slate-100 p-1 rounded-lg border border-slate-200">
-              <button type="button" data-currency-btn="inr" class="px-2.5 py-1 rounded-md text-xs font-semibold transition cursor-pointer">INR ₹</button>
-              <button type="button" data-currency-btn="usd" class="px-2.5 py-1 rounded-md text-xs font-semibold transition cursor-pointer">USD $</button>
+          <div class="flex items-center gap-2 shrink-0">
+            <div class="inline-flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200 whitespace-nowrap" role="group" aria-label="Currency Toggle">
+              <button type="button" data-currency-btn="inr" class="px-2.5 py-1 rounded-md text-xs font-semibold transition cursor-pointer whitespace-nowrap">INR ₹</button>
+              <button type="button" data-currency-btn="usd" class="px-2.5 py-1 rounded-md text-xs font-semibold transition cursor-pointer whitespace-nowrap">USD $</button>
             </div>
-            <button type="button" data-print-pdf class="hidden sm:inline-flex items-center px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:border-brand hover:text-brand transition cursor-pointer">Print / PDF</button>
-            <button type="button" data-copy-current-link class="hidden sm:inline-flex items-center px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:border-brand hover:text-brand transition cursor-pointer">Copy Link</button>
-            <a href="https://growautoai.com/" target="_blank" rel="noopener" class="hidden md:inline-flex items-center px-3.5 py-2 rounded-lg bg-brand text-white text-xs font-semibold hover:bg-brand-dark transition">Main Site ↗</a>
-            <button type="button" data-menu-toggle aria-expanded="false" aria-label="Toggle Menu" class="xl:hidden p-2 rounded-lg border border-slate-200 text-slate-700 cursor-pointer">☰</button>
+            <button type="button" data-copy-current-link aria-label="Copy Page Link" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-200 bg-white text-slate-700 hover:border-brand hover:text-brand transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+              </svg>
+            </button>
+            <a href="https://growautoai.com/" target="_blank" rel="noopener" class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand text-white text-xs font-semibold hover:bg-brand-dark transition whitespace-nowrap">
+              <span>Main Site</span>
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H18m0 0v4.5M18 6l-7.5 7.5M10.5 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4.5"/>
+              </svg>
+            </a>
           </div>
-        </div>
-
-        <div data-mobile-menu class="hidden xl:hidden pb-4 pt-2 border-t border-slate-100 space-y-1">
-          <a href="index.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">All Prices Home</a>
-          <a href="starter-packs.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-emerald-700 hover:bg-emerald-50">Start Small (From ₹599)</a>
-          <a href="web-pricing.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Website &amp; Store Prices</a>
-          <a href="ai-pricing.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">WhatsApp Bot &amp; AI Prices</a>
-          <a href="marketing-pricing.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Social Media &amp; Ads Prices</a>
-          <a href="seo-pricing.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Google Maps &amp; SEO Prices</a>
-          <a href="addons-pricing.html" class="block px-3 py-2 rounded-lg text-sm font-semibold bg-brand-soft text-brand">Single Tasks &amp; Add-Ons</a>
-          <a href="https://growautoai.com/" target="_blank" rel="noopener" class="block px-3 py-2 rounded-lg text-sm font-semibold text-brand">Visit growautoai.com ↗</a>
         </div>
       </div>
     </header>
 
     <div class="bg-white border-b border-slate-200 print:hidden">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div class="flex items-center gap-2 text-slate-500">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-4 text-xs">
+        <div class="hidden md:flex items-center gap-2 text-slate-500 whitespace-nowrap">
           <a href="index.html" class="hover:text-brand">All Prices</a>
           <span>/</span>
-          <span class="font-semibold text-slate-800">Single Tasks, Add-Ons &amp; Terms</span>
+          <span class="font-semibold text-slate-800">Single Tasks &amp; Add-Ons</span>
         </div>
-        <div class="flex flex-wrap gap-1.5">
-          <a href="#addons-menu" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 hover:bg-brand-soft hover:text-brand font-medium">Single Tasks &amp; Add-Ons</a>
-          <a href="#terms" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 hover:bg-brand-soft hover:text-brand font-medium">Ownership &amp; Payment Terms</a>
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar whitespace-nowrap w-full md:w-auto">
+          <a href="#addons-menu" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-brand-soft hover:text-brand font-medium shrink-0">Single Tasks &amp; Add-Ons</a>
+          <a href="#terms" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-brand-soft hover:text-brand font-medium shrink-0">Ownership &amp; Payment Terms</a>
         </div>
       </div>
     </div>
 
     <main>
-      <section class="bg-white border-b border-slate-200 py-10 sm:py-14">
+      <section class="bg-white border-b border-slate-200 py-8 sm:py-12">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <span class="inline-block px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold uppercase tracking-wider mb-3">Modular Add-Ons &amp; Billing Policy</span>
-          <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Single Tasks, A La Carte Add-Ons &amp; Terms</h1>
-          <p class="mt-2 text-slate-600">Buy a single post, reel, blog, web fix, or tracking setup—without needing a full monthly retainer.</p>
-          <p data-tax-note class="mt-2 text-xs font-semibold text-brand">India Pricing (INR · +18% GST applicable)</p>
+          <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Single Tasks, A La Carte Add-Ons &amp; Terms</h1>
+          <p class="mt-2 text-slate-600 text-sm sm:text-base">Buy a single post, reel, blog, web fix, or tracking setup—without needing a full monthly retainer.</p>
+          <p data-tax-note class="mt-2 text-xs font-semibold text-brand">India Estimated Pricing (INR · +18% GST applicable)</p>
+
+          <div class="mt-5 flex flex-wrap justify-center gap-2.5 print:hidden">
+            <button type="button" data-download-page-pdf class="px-4 py-2 rounded-xl bg-brand text-white text-xs font-bold hover:bg-brand-dark transition cursor-pointer inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>
+              </svg>
+              <span>Download Full Add-Ons Menu PDF</span>
+            </button>
+            <button type="button" data-copy-current-link class="px-4 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-700 hover:border-brand hover:text-brand cursor-pointer">Copy Page Link</button>
+          </div>
+
+          <div class="mt-5 max-w-2xl mx-auto rounded-xl bg-amber-50/80 border border-amber-200 px-4 py-2.5 text-left text-xs text-slate-700">
+            <strong class="text-slate-900">* Estimated Prices Only:</strong> Prices shown are indicative estimates—not fixed quotes. Bundle or volume orders can be adjusted in our final deal.
+          </div>
         </div>
       </section>
 
-      <section id="addons-menu" class="scroll-mt-24 py-10 sm:py-14">
+      <section id="addons-menu" data-pdf-section class="scroll-mt-20 py-8 sm:py-12">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="overflow-x-auto bg-white rounded-2xl border border-slate-200 shadow-xs">
+          <!-- Mobile Stacked App Cards -->
+          <div class="md:hidden space-y-3">
+            <article data-package-card data-pkg-category="Single Task / Add-On" data-pkg-title="Extra Static Post / Carousel Design" data-pkg-timeline="Per item" class="bg-emerald-50/40 rounded-2xl border border-emerald-200 p-4 flex items-center justify-between gap-3">
+              <div>
+                <h2 class="font-bold text-slate-900 text-sm">Extra Static Post / Carousel Design</h2>
+                <div data-pkg-price data-inr="₹1,000 – ₹1,500* each" data-usd="$20 – $35* each" class="text-sm font-extrabold text-emerald-800 mt-0.5">₹1,000 – ₹1,500* each</div>
+              </div>
+              <button type="button" data-download-pdf class="px-3 py-1.5 rounded-lg bg-white border border-emerald-300 text-xs font-bold text-emerald-800 shrink-0 cursor-pointer">↓ PDF</button>
+            </article>
+
+            <article data-package-card data-pkg-category="Single Task / Add-On" data-pkg-title="Single Web Page Design / Pay-Per-Task Fix" data-pkg-timeline="Per task" class="bg-emerald-50/40 rounded-2xl border border-emerald-200 p-4 flex items-center justify-between gap-3">
+              <div>
+                <h2 class="font-bold text-slate-900 text-sm">Single Web Page Design / Pay-Per-Task Fix</h2>
+                <div data-pkg-price data-inr="₹1,000 – ₹3,000* / task" data-usd="$25 – $69* / task" class="text-sm font-extrabold text-emerald-800 mt-0.5">₹1,000 – ₹3,000* / task</div>
+              </div>
+              <button type="button" data-download-pdf class="px-3 py-1.5 rounded-lg bg-white border border-emerald-300 text-xs font-bold text-emerald-800 shrink-0 cursor-pointer">↓ PDF</button>
+            </article>
+
+            <article data-package-card data-pkg-category="Single Task / Add-On" data-pkg-title="SEO Blog Article (1,000+ words)" data-pkg-timeline="Per article" class="bg-white rounded-2xl border border-slate-200 p-4 flex items-center justify-between gap-3">
+              <div>
+                <h2 class="font-bold text-slate-900 text-sm">SEO Blog Article (1,000+ words)</h2>
+                <div data-pkg-price data-inr="₹2,500 – ₹4,000* each" data-usd="$50 – $90* each" class="text-sm font-extrabold text-slate-900 mt-0.5">₹2,500 – ₹4,000* each</div>
+              </div>
+              <button type="button" data-download-pdf class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 shrink-0 cursor-pointer">↓ PDF</button>
+            </article>
+
+            <article data-package-card data-pkg-category="Single Task / Add-On" data-pkg-title="Extra Reel / UGC Ad Video" data-pkg-timeline="Per video" class="bg-white rounded-2xl border border-slate-200 p-4 flex items-center justify-between gap-3">
+              <div>
+                <h2 class="font-bold text-slate-900 text-sm">Extra Reel / UGC Ad Video</h2>
+                <div data-pkg-price data-inr="₹4,000 – ₹6,000* each" data-usd="$75 – $125* each" class="text-sm font-extrabold text-slate-900 mt-0.5">₹4,000 – ₹6,000* each</div>
+              </div>
+              <button type="button" data-download-pdf class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 shrink-0 cursor-pointer">↓ PDF</button>
+            </article>
+
+            <article data-package-card data-pkg-category="Single Task / Add-On" data-pkg-title="Google Business Profile (GBP) Management" data-pkg-timeline="Monthly" class="bg-white rounded-2xl border border-slate-200 p-4 flex items-center justify-between gap-3">
+              <div>
+                <h2 class="font-bold text-slate-900 text-sm">Google Business Profile (GBP) Management</h2>
+                <div data-pkg-price data-inr="₹6,000 – ₹8,000* / mo" data-usd="$150 – $200* / mo" class="text-sm font-extrabold text-slate-900 mt-0.5">₹6,000 – ₹8,000* / mo</div>
+              </div>
+              <button type="button" data-download-pdf class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 shrink-0 cursor-pointer">↓ PDF</button>
+            </article>
+
+            <article data-package-card data-pkg-category="Single Task / Add-On" data-pkg-title="Pixel + CAPI + GA4 + GTM Tracking Setup" data-pkg-timeline="One-time setup" class="bg-white rounded-2xl border border-slate-200 p-4 flex items-center justify-between gap-3">
+              <div>
+                <h2 class="font-bold text-slate-900 text-sm">Pixel + CAPI + GA4 + GTM Tracking Setup</h2>
+                <div data-pkg-price data-inr="₹15,000 – ₹35,000*" data-usd="$300 – $650*" class="text-sm font-extrabold text-slate-900 mt-0.5">₹15,000 – ₹35,000*</div>
+              </div>
+              <button type="button" data-download-pdf class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 shrink-0 cursor-pointer">↓ PDF</button>
+            </article>
+
+            <article data-package-card data-pkg-category="Single Task / Add-On" data-pkg-title="High-Converting Ads Landing Page" data-pkg-timeline="One-time" class="bg-white rounded-2xl border border-slate-200 p-4 flex items-center justify-between gap-3">
+              <div>
+                <h2 class="font-bold text-slate-900 text-sm">High-Converting Ads Landing Page</h2>
+                <div data-pkg-price data-inr="₹15,000 – ₹45,000*" data-usd="$350 – $900*" class="text-sm font-extrabold text-slate-900 mt-0.5">₹15,000 – ₹45,000*</div>
+              </div>
+              <button type="button" data-download-pdf class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 shrink-0 cursor-pointer">↓ PDF</button>
+            </article>
+
+            <article data-package-card data-pkg-category="Single Task / Add-On" data-pkg-title="Ad Creative Pack (10 Static + 3 Video Edits)" data-pkg-timeline="One-time pack" class="bg-white rounded-2xl border border-slate-200 p-4 flex items-center justify-between gap-3">
+              <div>
+                <h2 class="font-bold text-slate-900 text-sm">Ad Creative Pack (10 Static + 3 Video Edits)</h2>
+                <div data-pkg-price data-inr="₹15,000 – ₹25,000*" data-usd="$300 – $500*" class="text-sm font-extrabold text-slate-900 mt-0.5">₹15,000 – ₹25,000*</div>
+              </div>
+              <button type="button" data-download-pdf class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 shrink-0 cursor-pointer">↓ PDF</button>
+            </article>
+
+            <article data-package-card data-pkg-category="Single Task / Add-On" data-pkg-title="Email / WhatsApp Campaign Management" data-pkg-timeline="Monthly" class="bg-white rounded-2xl border border-slate-200 p-4 flex items-center justify-between gap-3">
+              <div>
+                <h2 class="font-bold text-slate-900 text-sm">Email / WhatsApp Campaign Management</h2>
+                <div data-pkg-price data-inr="₹15,000 – ₹20,000* / mo" data-usd="$300 – $450* / mo" class="text-sm font-extrabold text-slate-900 mt-0.5">₹15,000 – ₹20,000* / mo</div>
+              </div>
+              <button type="button" data-download-pdf class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 shrink-0 cursor-pointer">↓ PDF</button>
+            </article>
+
+            <article data-package-card data-pkg-category="Single Task / Add-On" data-pkg-title="Logo & Brand Identity Kit" data-pkg-timeline="One-time" class="bg-white rounded-2xl border border-slate-200 p-4 flex items-center justify-between gap-3">
+              <div>
+                <h2 class="font-bold text-slate-900 text-sm">Logo &amp; Brand Identity Kit</h2>
+                <div data-pkg-price data-inr="₹15,000 – ₹75,000*" data-usd="$350 – $1,500*" class="text-sm font-extrabold text-slate-900 mt-0.5">₹15,000 – ₹75,000*</div>
+              </div>
+              <button type="button" data-download-pdf class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 shrink-0 cursor-pointer">↓ PDF</button>
+            </article>
+          </div>
+
+          <!-- Desktop Table -->
+          <div class="hidden md:block overflow-x-auto bg-white rounded-2xl border border-slate-200 shadow-xs">
             <table class="w-full text-left border-collapse">
               <thead>
                 <tr class="bg-slate-50 border-b border-slate-200 text-xs uppercase tracking-wider text-slate-600">
                   <th class="p-4 font-bold">Single Task / Add-On Item</th>
-                  <th class="p-4 font-bold text-right">Price</th>
+                  <th class="p-4 font-bold text-right">Estimated Price*</th>
+                  <th class="p-4 font-bold text-right print:hidden">PDF</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-100 text-sm">
-                <tr class="bg-emerald-50/40"><td class="p-4 font-semibold text-slate-900">Extra Static Post / Carousel Design</td><td data-inr="₹1,000 – ₹1,500 each" data-usd="$20 – $35 each" class="p-4 text-right font-bold">₹1,000 – ₹1,500 each</td></tr>
-                <tr class="bg-emerald-50/40"><td class="p-4 font-semibold text-slate-900">Single Web Page Design / Pay-Per-Task Fix</td><td data-inr="₹1,000 – ₹3,000 / task" data-usd="$25 – $69 / task" class="p-4 text-right font-bold">₹1,000 – ₹3,000 / task</td></tr>
-                <tr><td class="p-4 font-semibold text-slate-900">SEO Blog Article (1,000+ words)</td><td data-inr="₹2,500 – ₹4,000 each" data-usd="$50 – $90 each" class="p-4 text-right font-bold">₹2,500 – ₹4,000 each</td></tr>
-                <tr><td class="p-4 font-semibold text-slate-900">Extra Reel / UGC Ad Video</td><td data-inr="₹4,000 – ₹6,000 each" data-usd="$75 – $125 each" class="p-4 text-right font-bold">₹4,000 – ₹6,000 each</td></tr>
-                <tr><td class="p-4 font-semibold text-slate-900">Google Business Profile (GBP) Management</td><td data-inr="₹6,000 – ₹8,000 / mo" data-usd="$150 – $200 / mo" class="p-4 text-right font-bold">₹6,000 – ₹8,000 / mo</td></tr>
-                <tr><td class="p-4 font-semibold text-slate-900">Pixel + CAPI + GA4 + GTM Tracking Setup</td><td data-inr="₹15,000 – ₹35,000" data-usd="$300 – $650" class="p-4 text-right font-bold">₹15,000 – ₹35,000</td></tr>
-                <tr><td class="p-4 font-semibold text-slate-900">High-Converting Ads Landing Page</td><td data-inr="₹15,000 – ₹45,000" data-usd="$350 – $900" class="p-4 text-right font-bold">₹15,000 – ₹45,000</td></tr>
-                <tr><td class="p-4 font-semibold text-slate-900">Ad Creative Pack (10 Static + 3 Video Edits)</td><td data-inr="₹15,000 – ₹25,000" data-usd="$300 – $500" class="p-4 text-right font-bold">₹15,000 – ₹25,000</td></tr>
-                <tr><td class="p-4 font-semibold text-slate-900">Email / WhatsApp Campaign Management</td><td data-inr="₹15,000 – ₹20,000 / mo" data-usd="$300 – $450 / mo" class="p-4 text-right font-bold">₹15,000 – ₹20,000 / mo</td></tr>
-                <tr><td class="p-4 font-semibold text-slate-900">Logo &amp; Brand Identity Kit</td><td data-inr="₹15,000 – ₹75,000" data-usd="$350 – $1,500" class="p-4 text-right font-bold">₹15,000 – ₹75,000</td></tr>
+                <tr data-package-card data-pdf-skip="true" data-pkg-category="Single Task / Add-On" data-pkg-title="Extra Static Post / Carousel Design" class="bg-emerald-50/40"><td class="p-4 font-semibold text-slate-900">Extra Static Post / Carousel Design</td><td data-pkg-price data-inr="₹1,000 – ₹1,500* each" data-usd="$20 – $35* each" class="p-4 text-right font-bold">₹1,000 – ₹1,500* each</td><td class="p-4 text-right print:hidden"><button type="button" data-download-pdf class="px-2.5 py-1 rounded-lg border border-emerald-300 bg-white text-xs font-semibold text-emerald-800 hover:bg-emerald-50 cursor-pointer">↓ PDF</button></td></tr>
+                <tr data-package-card data-pdf-skip="true" data-pkg-category="Single Task / Add-On" data-pkg-title="Single Web Page Design / Pay-Per-Task Fix" class="bg-emerald-50/40"><td class="p-4 font-semibold text-slate-900">Single Web Page Design / Pay-Per-Task Fix</td><td data-pkg-price data-inr="₹1,000 – ₹3,000* / task" data-usd="$25 – $69* / task" class="p-4 text-right font-bold">₹1,000 – ₹3,000* / task</td><td class="p-4 text-right print:hidden"><button type="button" data-download-pdf class="px-2.5 py-1 rounded-lg border border-emerald-300 bg-white text-xs font-semibold text-emerald-800 hover:bg-emerald-50 cursor-pointer">↓ PDF</button></td></tr>
+                <tr data-package-card data-pdf-skip="true" data-pkg-category="Single Task / Add-On" data-pkg-title="SEO Blog Article (1,000+ words)"><td class="p-4 font-semibold text-slate-900">SEO Blog Article (1,000+ words)</td><td data-pkg-price data-inr="₹2,500 – ₹4,000* each" data-usd="$50 – $90* each" class="p-4 text-right font-bold">₹2,500 – ₹4,000* each</td><td class="p-4 text-right print:hidden"><button type="button" data-download-pdf class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:border-brand hover:text-brand cursor-pointer">↓ PDF</button></td></tr>
+                <tr data-package-card data-pdf-skip="true" data-pkg-category="Single Task / Add-On" data-pkg-title="Extra Reel / UGC Ad Video"><td class="p-4 font-semibold text-slate-900">Extra Reel / UGC Ad Video</td><td data-pkg-price data-inr="₹4,000 – ₹6,000* each" data-usd="$75 – $125* each" class="p-4 text-right font-bold">₹4,000 – ₹6,000* each</td><td class="p-4 text-right print:hidden"><button type="button" data-download-pdf class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:border-brand hover:text-brand cursor-pointer">↓ PDF</button></td></tr>
+                <tr data-package-card data-pdf-skip="true" data-pkg-category="Single Task / Add-On" data-pkg-title="Google Business Profile (GBP) Management"><td class="p-4 font-semibold text-slate-900">Google Business Profile (GBP) Management</td><td data-pkg-price data-inr="₹6,000 – ₹8,000* / mo" data-usd="$150 – $200* / mo" class="p-4 text-right font-bold">₹6,000 – ₹8,000* / mo</td><td class="p-4 text-right print:hidden"><button type="button" data-download-pdf class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:border-brand hover:text-brand cursor-pointer">↓ PDF</button></td></tr>
+                <tr data-package-card data-pdf-skip="true" data-pkg-category="Single Task / Add-On" data-pkg-title="Pixel + CAPI + GA4 + GTM Tracking Setup"><td class="p-4 font-semibold text-slate-900">Pixel + CAPI + GA4 + GTM Tracking Setup</td><td data-pkg-price data-inr="₹15,000 – ₹35,000*" data-usd="$300 – $650*" class="p-4 text-right font-bold">₹15,000 – ₹35,000*</td><td class="p-4 text-right print:hidden"><button type="button" data-download-pdf class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:border-brand hover:text-brand cursor-pointer">↓ PDF</button></td></tr>
+                <tr data-package-card data-pdf-skip="true" data-pkg-category="Single Task / Add-On" data-pkg-title="High-Converting Ads Landing Page"><td class="p-4 font-semibold text-slate-900">High-Converting Ads Landing Page</td><td data-pkg-price data-inr="₹15,000 – ₹45,000*" data-usd="$350 – $900*" class="p-4 text-right font-bold">₹15,000 – ₹45,000*</td><td class="p-4 text-right print:hidden"><button type="button" data-download-pdf class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:border-brand hover:text-brand cursor-pointer">↓ PDF</button></td></tr>
+                <tr data-package-card data-pdf-skip="true" data-pkg-category="Single Task / Add-On" data-pkg-title="Ad Creative Pack (10 Static + 3 Video Edits)"><td class="p-4 font-semibold text-slate-900">Ad Creative Pack (10 Static + 3 Video Edits)</td><td data-pkg-price data-inr="₹15,000 – ₹25,000*" data-usd="$300 – $500*" class="p-4 text-right font-bold">₹15,000 – ₹25,000*</td><td class="p-4 text-right print:hidden"><button type="button" data-download-pdf class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:border-brand hover:text-brand cursor-pointer">↓ PDF</button></td></tr>
+                <tr data-package-card data-pdf-skip="true" data-pkg-category="Single Task / Add-On" data-pkg-title="Email / WhatsApp Campaign Management"><td class="p-4 font-semibold text-slate-900">Email / WhatsApp Campaign Management</td><td data-pkg-price data-inr="₹15,000 – ₹20,000* / mo" data-usd="$300 – $450* / mo" class="p-4 text-right font-bold">₹15,000 – ₹20,000* / mo</td><td class="p-4 text-right print:hidden"><button type="button" data-download-pdf class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:border-brand hover:text-brand cursor-pointer">↓ PDF</button></td></tr>
+                <tr data-package-card data-pdf-skip="true" data-pkg-category="Single Task / Add-On" data-pkg-title="Logo & Brand Identity Kit"><td class="p-4 font-semibold text-slate-900">Logo &amp; Brand Identity Kit</td><td data-pkg-price data-inr="₹15,000 – ₹75,000*" data-usd="$350 – $1,500*" class="p-4 text-right font-bold">₹15,000 – ₹75,000*</td><td class="p-4 text-right print:hidden"><button type="button" data-download-pdf class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:border-brand hover:text-brand cursor-pointer">↓ PDF</button></td></tr>
               </tbody>
             </table>
           </div>
 
-          <div id="terms" class="scroll-mt-24 mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div id="terms" class="scroll-mt-20 mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
             <div class="bg-white rounded-2xl border border-slate-200 p-6">
               <h2 class="text-lg font-bold text-slate-900 mb-3">Ownership &amp; Payment Terms</h2>
               <ul class="space-y-2 text-sm text-slate-700">
                 <li><strong>100% Client-Owned Assets:</strong> Domain, hosting, ad accounts &amp; analytics stay in the client's name.</li>
                 <li><strong>One-Time Build Milestones:</strong> 30% kickoff · 40% staging approval · 30% go-live handover.</li>
                 <li><strong>Monthly Retainers:</strong> Payable in advance by the 3rd of each month. Save 10% on 2+ bundled retainers.</li>
-                <li><strong>Taxes:</strong> <span data-tax-note>India Pricing (INR · +18% GST applicable)</span>.</li>
+                <li><strong>Flexible Estimates*:</strong> All prices shown are starting estimates and adjustable based on your final agreed deal.</li>
+                <li><strong>Taxes:</strong> <span data-tax-note>India Estimated Pricing (INR · +18% GST applicable)</span>.</li>
               </ul>
             </div>
 
@@ -139,7 +238,7 @@
                 <p class="text-sm text-slate-300 mt-2">If you have any questions or need a custom bundle, please visit our main website for full agency details.</p>
               </div>
               <a href="https://growautoai.com/" target="_blank" rel="noopener" class="mt-5 inline-block text-center px-5 py-2.5 rounded-xl bg-accent text-white text-sm font-bold hover:opacity-90 transition print:hidden">
-                Visit GrowAutoAi.com ↗
+                Visit GrowAutoAi.com →
               </a>
             </div>
           </div>
@@ -149,8 +248,8 @@
 
     <footer class="bg-slate-900 text-slate-300 py-8 border-t border-slate-800 print:hidden">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
-        <span>© 2026 GrowAutoAi · <a href="https://growautoai.com/" target="_blank" rel="noopener" class="text-emerald-400 hover:underline">growautoai.com ↗</a></span>
-        <div class="flex flex-wrap gap-4 text-slate-400">
+        <span>© 2026 GrowAutoAi · <a href="https://growautoai.com/" target="_blank" rel="noopener" class="text-emerald-400 hover:underline">growautoai.com</a></span>
+        <div class="flex flex-wrap justify-center gap-4 text-slate-400">
           <a href="index.html" class="hover:text-white">All Prices</a>
           <a href="starter-packs.html" class="hover:text-white">Start Small</a>
           <a href="web-pricing.html" class="hover:text-white">Websites</a>

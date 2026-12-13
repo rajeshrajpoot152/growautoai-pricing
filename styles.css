@@ -1,0 +1,62 @@
+/* GrowAutoAi Pricing — Shared Mobile-App & Print Styles */
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Native-like bottom safe area for iOS/Android mobile app bar */
+.safe-bottom-nav {
+  padding-bottom: max(0.4rem, env(safe-area-inset-bottom));
+}
+
+/* Mobile bottom sheet transition */
+[data-mobile-sheet].is-open {
+  display: flex;
+}
+
+/* Toast notification */
+.grow-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 5rem;
+  transform: translateX(-50%) translateY(12px);
+  z-index: 80;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+@media (min-width: 1024px) {
+  .grow-toast {
+    bottom: 1.5rem;
+  }
+}
+
+.grow-toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media print {
+  [data-mobile-bottom-nav],
+  [data-mobile-sheet],
+  .grow-toast {
+    display: none !important;
+  }
+
+  article,
+  tr {
+    break-inside: avoid;
+  }
+}

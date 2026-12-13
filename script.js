@@ -7,80 +7,82 @@ const GROW_CONFIG = {
 
 document.addEventListener("DOMContentLoaded", () => {
   const params = new URLSearchParams(window.location.search);
+  const currentFile =
+    window.location.pathname.split("/").pop() || "index.html";
 
-  // 1. Personalize banner when ?client=Name is passed in link
-  const clientName = params.get("client");
-  const clientBanner = document.querySelector("[data-client-banner]");
-  if (clientName && clientName.trim() !== "") {
+  // 1. Toast helper
+  let toastTimer = null;
+  const toastEl = document.createElement("div");
+  toastEl.className =
+    "grow-toast px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-lg flex items-center gap-2";
+  toastEl.setAttribute("role", "status");
+  toastEl.setAttribute("aria-live", "polite");
+  document.body.appendChild(toastEl);
+
+  const showToast = (message) => {
+    toastEl.textContent = message;
+    toastEl.classList.add("is-visible");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastEl.classList.remove("is-visible");
+    }, 2400);
+  };
+
+  // 2. Client name state (?client=Name or session input)
+  let activeClientName = (
+    params.get("client") ||
+    sessionStorage.getItem("growautoai_client") ||
+    ""
+  ).trim();
+
+  const applyClientName = (name) => {
+    activeClientName = (name || "").trim();
+    if (activeClientName) {
+      sessionStorage.setItem("growautoai_client", activeClientName);
+    } else {
+      sessionStorage.removeItem("growautoai_client");
+    }
+
+    const banner = document.querySelector("[data-client-banner]");
     document.querySelectorAll("[data-client-name]").forEach((el) => {
-      el.textContent = clientName.trim();
+      el.textContent = activeClientName || "Client";
     });
-    if (clientBanner) clientBanner.classList.remove("hidden");
-  }
-
-  // 2. Mobile navigation toggle
-  const menuToggle = document.querySelector("[data-menu-toggle]");
-  const mobileMenu = document.querySelector("[data-mobile-menu]");
-  if (menuToggle && mobileMenu) {
-    menuToggle.addEventListener("click", () => {
-      const isHidden = mobileMenu.classList.toggle("hidden");
-      menuToggle.setAttribute("aria-expanded", String(!isHidden));
+    if (banner) {
+      banner.classList.toggle("hidden", !activeClientName);
+    }
+    document.querySelectorAll("[data-client-input]").forEach((inp) => {
+      if (inp.value !== activeClientName) inp.value = activeClientName;
     });
-  }
+  };
 
-  // 3. Currency toggle (INR default for India, USD for International)
+  // 3. Currency state (INR default for India, USD when toggled or ?currency=usd)
   const urlCurrency = params.get("currency");
-  const storedCurrency = localStorage.getItem("growautoai_currency");
+  const sessionCurrency = sessionStorage.getItem("growautoai_currency");
   let activeCurrency =
     urlCurrency === "usd" || urlCurrency === "inr"
       ? urlCurrency
-      : storedCurrency === "usd"
+      : sessionCurrency === "usd"
       ? "usd"
       : "inr";
 
-  const copyToClipboard = async (text, btn) => {
+  const copyToClipboard = async (text, btn, successMsg) => {
     try {
       await navigator.clipboard.writeText(text);
       if (btn) {
-        const prev = btn.textContent;
-        btn.textContent = "Copied!";
+        const labelEl = btn.querySelector("[data-btn-label]") || btn;
+        const prev = labelEl.textContent;
+        labelEl.textContent = "Copied!";
         setTimeout(() => {
-          btn.textContent = prev;
+          labelEl.textContent = prev;
         }, 1600);
       }
+      showToast(successMsg || "Price link copied to clipboard");
     } catch {
       window.prompt("Copy this price link:", text);
     }
   };
 
-  const applyCurrency = (currency) => {
-    activeCurrency = currency;
-    localStorage.setItem("growautoai_currency", currency);
-
-    document.querySelectorAll("[data-inr][data-usd]").forEach((el) => {
-      el.textContent = currency === "usd" ? el.dataset.usd : el.dataset.inr;
-    });
-
-    document.querySelectorAll("[data-tax-note]").forEach((el) => {
-      el.textContent =
-        currency === "usd"
-          ? "International Pricing (USD · No Indian GST)"
-          : "India Pricing (INR · +18% GST applicable)";
-    });
-
-    document.querySelectorAll("[data-currency-btn]").forEach((btn) => {
-      const active = btn.dataset.currencyBtn === currency;
-      if (active) {
-        btn.classList.add("bg-brand", "text-white", "shadow-xs");
-        btn.classList.remove("text-slate-600", "hover:text-slate-900");
-      } else {
-        btn.classList.remove("bg-brand", "text-white", "shadow-xs");
-        btn.classList.add("text-slate-600", "hover:text-slate-900");
-      }
-      btn.setAttribute("aria-pressed", String(active));
-    });
-
-    // Preserve ?currency=... and ?client=... across all internal .html links
+  const syncInternalLinks = () => {
     document.querySelectorAll("a[href]").forEach((link) => {
       const rawHref = link.getAttribute("href");
       if (
@@ -98,16 +100,48 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!filePath.endsWith(".html")) return;
 
       const nextParams = new URLSearchParams(queryStr || "");
-      nextParams.set("currency", currency);
-      if (clientName && clientName.trim() !== "") {
-        nextParams.set("client", clientName.trim());
+      nextParams.set("currency", activeCurrency);
+      if (activeClientName) {
+        nextParams.set("client", activeClientName);
+      } else {
+        nextParams.delete("client");
       }
       link.setAttribute(
         "href",
         `${filePath}?${nextParams.toString()}` + (hash ? `#${hash}` : "")
       );
     });
+  };
 
+  const applyCurrency = (currency) => {
+    activeCurrency = currency === "usd" ? "usd" : "inr";
+    sessionStorage.setItem("growautoai_currency", activeCurrency);
+
+    document.querySelectorAll("[data-inr][data-usd]").forEach((el) => {
+      el.textContent =
+        activeCurrency === "usd" ? el.dataset.usd : el.dataset.inr;
+    });
+
+    document.querySelectorAll("[data-tax-note]").forEach((el) => {
+      el.textContent =
+        activeCurrency === "usd"
+          ? "International Estimated Pricing (USD · No Indian GST)"
+          : "India Estimated Pricing (INR · +18% GST applicable)";
+    });
+
+    document.querySelectorAll("[data-currency-btn]").forEach((btn) => {
+      const active = btn.dataset.currencyBtn === activeCurrency;
+      if (active) {
+        btn.classList.add("bg-brand", "text-white", "shadow-xs");
+        btn.classList.remove("text-slate-600", "hover:text-slate-900");
+      } else {
+        btn.classList.remove("bg-brand", "text-white", "shadow-xs");
+        btn.classList.add("text-slate-600", "hover:text-slate-900");
+      }
+      btn.setAttribute("aria-pressed", String(active));
+    });
+
+    syncInternalLinks();
     updateLinkBuilder();
   };
 
@@ -115,34 +149,256 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", () => applyCurrency(btn.dataset.currencyBtn));
   });
 
-  // 4. Copy Current Page Link
-  document.querySelectorAll("[data-copy-current-link]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const url = new URL(window.location.href);
-      url.searchParams.set("currency", activeCurrency);
-      if (clientName && clientName.trim() !== "") {
-        url.searchParams.set("client", clientName.trim());
+  // 4. Inject Mobile App Bottom Navigation & "More" Slide-Up Sheet
+  const injectMobileAppShell = () => {
+    if (document.querySelector("[data-mobile-bottom-nav]")) return;
+
+    const isActive = (file) => currentFile === file;
+    const morePages = [
+      "marketing-pricing.html",
+      "seo-pricing.html",
+      "addons-pricing.html"
+    ];
+    const isMoreActive = morePages.includes(currentFile);
+
+    const tabClass = (active) =>
+      active
+        ? "flex flex-col items-center justify-center gap-0.5 py-1.5 text-brand font-bold"
+        : "flex flex-col items-center justify-center gap-0.5 py-1.5 text-slate-500 hover:text-slate-800 font-medium";
+
+    const nav = document.createElement("nav");
+    nav.setAttribute("data-mobile-bottom-nav", "");
+    nav.setAttribute("aria-label", "Mobile App Navigation");
+    nav.className =
+      "lg:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur border-t border-slate-200 safe-bottom-nav print:hidden shadow-[0_-4px_16px_rgba(15,23,42,0.06)]";
+
+    nav.innerHTML = `
+      <div class="grid grid-cols-5 max-w-lg mx-auto text-[11px]">
+        <a href="index.html" class="${tabClass(isActive("index.html"))}">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/>
+          </svg>
+          <span>All</span>
+        </a>
+        <a href="starter-packs.html" class="${tabClass(isActive("starter-packs.html"))}">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+          <span>Starter</span>
+        </a>
+        <a href="web-pricing.html" class="${tabClass(isActive("web-pricing.html"))}">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 6a2 2 0 012-2h14a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V6zm5 14h8"/>
+          </svg>
+          <span>Websites</span>
+        </a>
+        <a href="ai-pricing.html" class="${tabClass(isActive("ai-pricing.html"))}">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3v2.25M14.25 3v2.25M4.5 9.75h15v6.75a2.25 2.25 0 01-2.25 2.25h-10.5A2.25 2.25 0 014.5 16.5V9.75zM9 13.5h.008v.008H9V13.5zm6 0h.008v.008H15V13.5z"/>
+          </svg>
+          <span>AI &amp; Bots</span>
+        </a>
+        <button type="button" data-open-more-sheet class="${tabClass(isMoreActive)} cursor-pointer">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <span>More</span>
+        </button>
+      </div>
+    `;
+
+    const sheet = document.createElement("div");
+    sheet.setAttribute("data-mobile-sheet", "");
+    sheet.className =
+      "hidden lg:hidden fixed inset-0 z-60 flex-col justify-end bg-slate-900/50 backdrop-blur-[1px] print:hidden";
+
+    const sheetLinkClass = (file) =>
+      isActive(file)
+        ? "flex items-center justify-between px-3.5 py-3 rounded-xl bg-brand-soft text-brand font-bold text-sm"
+        : "flex items-center justify-between px-3.5 py-3 rounded-xl bg-slate-50 text-slate-800 hover:bg-slate-100 font-medium text-sm";
+
+    sheet.innerHTML = `
+      <div data-sheet-backdrop class="flex-1"></div>
+      <div class="bg-white rounded-t-3xl p-5 pb-7 shadow-2xl max-h-[85vh] overflow-y-auto space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">More Price Categories &amp; Tools</div>
+            <div class="text-base font-bold text-slate-900">GrowAutoAi Price Menu</div>
+          </div>
+          <button type="button" data-close-more-sheet aria-label="Close Menu" class="w-9 h-9 rounded-full bg-slate-100 text-slate-700 font-bold flex items-center justify-center cursor-pointer">✕</button>
+        </div>
+
+        <div class="space-y-2">
+          <a href="marketing-pricing.html" class="${sheetLinkClass("marketing-pricing.html")}">
+            <span>Social Media, Meta &amp; Google Ads</span>
+            <span class="text-xs text-slate-400">→</span>
+          </a>
+          <a href="seo-pricing.html" class="${sheetLinkClass("seo-pricing.html")}">
+            <span>Google Maps, SEO &amp; AI Search</span>
+            <span class="text-xs text-slate-400">→</span>
+          </a>
+          <a href="addons-pricing.html" class="${sheetLinkClass("addons-pricing.html")}">
+            <span>Single Tasks, Add-Ons &amp; Terms</span>
+            <span class="text-xs text-slate-400">→</span>
+          </a>
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 space-y-3">
+          <div>
+            <label for="mobile-client-name" class="block text-xs font-semibold text-slate-700 mb-1">Client Name for PDFs (Optional)</label>
+            <input id="mobile-client-name" data-client-input type="text" placeholder="e.g. Patel Dental Clinic" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" data-download-page-pdf class="px-3.5 py-2.5 rounded-xl bg-brand text-white text-xs font-bold cursor-pointer">Download Page PDF</button>
+            <button type="button" data-copy-current-link class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-800 text-xs font-semibold cursor-pointer">Copy Page Link</button>
+          </div>
+
+          <a href="https://growautoai.com/" target="_blank" rel="noopener" class="block text-center w-full py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold">
+            Visit Main Website (growautoai.com)
+          </a>
+        </div>
+      </div>
+    `;
+
+    document.body.appendChild(nav);
+    document.body.appendChild(sheet);
+
+    const footer = document.querySelector("footer");
+    if (footer) {
+      footer.classList.add("pb-24", "lg:pb-10");
+    }
+
+    const openBtn = nav.querySelector("[data-open-more-sheet]");
+    const closeBtn = sheet.querySelector("[data-close-more-sheet]");
+    const backdrop = sheet.querySelector("[data-sheet-backdrop]");
+
+    const closeSheet = () => sheet.classList.remove("is-open");
+    if (openBtn) {
+      openBtn.addEventListener("click", () => sheet.classList.add("is-open"));
+    }
+    if (closeBtn) closeBtn.addEventListener("click", closeSheet);
+    if (backdrop) backdrop.addEventListener("click", closeSheet);
+    sheet.addEventListener("click", (ev) => {
+      if (ev.target.closest("button[data-download-page-pdf], button[data-copy-current-link]")) {
+        closeSheet();
       }
-      copyToClipboard(url.toString(), btn);
+    });
+  };
+
+  injectMobileAppShell();
+
+  // Bind client inputs (desktop toolbar + mobile sheet)
+  document.querySelectorAll("[data-client-input]").forEach((inp) => {
+    inp.addEventListener("input", (e) => {
+      applyClientName(e.target.value);
+      syncInternalLinks();
     });
   });
 
-  // 5. Copy Specific Package Link (e.g. data-share-hash="#growth-cms")
-  document.querySelectorAll("[data-share-hash]").forEach((btn) => {
-    btn.addEventListener("click", () => {
+  // 5. Legacy mobile menu toggle (if present)
+  const menuToggle = document.querySelector("[data-menu-toggle]");
+  const mobileMenu = document.querySelector("[data-mobile-menu]");
+  if (menuToggle && mobileMenu) {
+    menuToggle.addEventListener("click", () => {
+      const isHidden = mobileMenu.classList.toggle("hidden");
+      menuToggle.setAttribute("aria-expanded", String(!isHidden));
+    });
+  }
+
+  // 6. Delegated clicks for Copy Link & Branded PDF Download
+  document.addEventListener("click", async (e) => {
+    const copyCurrentBtn = e.target.closest("[data-copy-current-link]");
+    if (copyCurrentBtn) {
       const url = new URL(window.location.href);
       url.searchParams.set("currency", activeCurrency);
-      if (clientName && clientName.trim() !== "") {
-        url.searchParams.set("client", clientName.trim());
+      if (activeClientName) {
+        url.searchParams.set("client", activeClientName);
+      } else {
+        url.searchParams.delete("client");
       }
-      url.hash = btn.dataset.shareHash;
-      copyToClipboard(url.toString(), btn);
-    });
-  });
+      copyToClipboard(url.toString(), copyCurrentBtn);
+      return;
+    }
 
-  // 6. Print / Save PDF button
-  document.querySelectorAll("[data-print-pdf]").forEach((btn) => {
-    btn.addEventListener("click", () => window.print());
+    const shareHashBtn = e.target.closest("[data-share-hash]");
+    if (shareHashBtn) {
+      const url = new URL(window.location.href);
+      url.searchParams.set("currency", activeCurrency);
+      if (activeClientName) {
+        url.searchParams.set("client", activeClientName);
+      } else {
+        url.searchParams.delete("client");
+      }
+      url.hash = shareHashBtn.dataset.shareHash;
+      copyToClipboard(url.toString(), shareHashBtn, "Direct package link copied!");
+      return;
+    }
+
+    const pkgPdfBtn = e.target.closest("[data-download-pdf]");
+    if (pkgPdfBtn) {
+      const card = pkgPdfBtn.closest("[data-package-card]");
+      if (!card || !window.GrowPDF) {
+        window.print();
+        return;
+      }
+      showToast("Preparing package PDF...");
+      const file = await window.GrowPDF.downloadPackagePDF(card, {
+        currency: activeCurrency,
+        clientName: activeClientName
+      });
+      if (file) showToast("Downloaded " + file);
+      return;
+    }
+
+    const sectionPdfBtn = e.target.closest("[data-download-section-pdf]");
+    if (sectionPdfBtn) {
+      const section =
+        sectionPdfBtn.closest("[data-pdf-section]") ||
+        sectionPdfBtn.closest("section");
+      const cards = section
+        ? Array.from(
+            section.querySelectorAll("[data-package-card]:not([data-pdf-skip])")
+          )
+        : [];
+      const title =
+        sectionPdfBtn.dataset.sectionTitle ||
+        (section && section.querySelector("h2")
+          ? section.querySelector("h2").textContent
+          : document.title);
+
+      if (cards.length > 0 && window.GrowPDF) {
+        showToast("Preparing section PDF...");
+        const file = await window.GrowPDF.downloadCollectionPDF(cards, title, {
+          currency: activeCurrency,
+          clientName: activeClientName
+        });
+        if (file) showToast("Downloaded " + file);
+      } else {
+        window.print();
+      }
+      return;
+    }
+
+    const pagePdfBtn = e.target.closest("[data-download-page-pdf], [data-print-pdf]");
+    if (pagePdfBtn) {
+      const cards = Array.from(
+        document.querySelectorAll("main [data-package-card]:not([data-pdf-skip])")
+      );
+      const h1 = document.querySelector("main h1");
+      const pageTitle = h1 ? h1.textContent.trim() : document.title;
+
+      if (cards.length > 0 && window.GrowPDF) {
+        showToast("Preparing full price sheet PDF...");
+        const file = await window.GrowPDF.downloadCollectionPDF(cards, pageTitle, {
+          currency: activeCurrency,
+          clientName: activeClientName
+        });
+        if (file) showToast("Downloaded " + file);
+      } else {
+        window.print();
+      }
+    }
   });
 
   // 7. Quick Client Price Link Builder (on index.html)
@@ -176,10 +432,11 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     if (builderCopyBtn && builderOutput) {
       builderCopyBtn.addEventListener("click", () =>
-        copyToClipboard(builderOutput.value, builderCopyBtn)
+        copyToClipboard(builderOutput.value, builderCopyBtn, "Client link copied!")
       );
     }
   }
 
+  applyClientName(activeClientName);
   applyCurrency(activeCurrency);
 });
