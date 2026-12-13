@@ -187,7 +187,7 @@
     doc.setFontSize(8);
     doc.setTextColor(...SLATE_600);
     doc.text(
-      "+91 8488075196  |  https://growautoai.com/  |  " + formatDate(),
+      "+91 7692885502  |  hello@growautoai.com  |  " + formatDate(),
       pageW - margin,
       17,
       { align: "right" }
@@ -230,7 +230,7 @@
       doc.setFontSize(7.5);
       doc.setTextColor(...SLATE_600);
       doc.text(
-        "GrowAutoAi | Rajesh Kumar Rajpoot | +91 8488075196 | rajeshrshiv@gmail.com | https://growautoai.com/",
+        "GrowAutoAi | +91 7692885502 | hello@growautoai.com | https://growautoai.com/",
         margin,
         pageH - 9
       );

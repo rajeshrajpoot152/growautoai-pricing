@@ -280,8 +280,8 @@ document.addEventListener("DOMContentLoaded", () => {
           </div>
 
           <div class="grid grid-cols-2 gap-2.5">
-            <a href="https://wa.me/918488075196" target="_blank" rel="noopener" class="text-center px-3 py-2.5 rounded-xl bg-accent text-white text-xs font-bold">WhatsApp Chat</a>
-            <a href="https://growautoai.com/" target="_blank" rel="noopener" class="text-center px-3 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold">growautoai.com</a>
+            <a href="https://wa.me/917692885502?text=Hi%20GrowAutoAi%2C%20I%20would%20like%20to%20discuss%20a%20service%20package." target="_blank" rel="noopener" class="text-center px-3 py-2.5 rounded-xl bg-accent text-white text-xs font-bold">WhatsApp Us</a>
+            <a href="mailto:hello@growautoai.com" class="text-center px-3 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold">Email Us</a>
           </div>
         </div>
       </div>
@@ -354,6 +354,50 @@ document.addEventListener("DOMContentLoaded", () => {
         url.toString(),
         shareHashBtn,
         "Direct package link copied!"
+      );
+      return;
+    }
+
+    const waShareBtn = e.target.closest("[data-whatsapp-share]");
+    if (waShareBtn) {
+      const card =
+        waShareBtn.closest("[data-package-card]") ||
+        document.querySelector("main[data-package-card]");
+      const url = new URL(window.location.href);
+      url.searchParams.set("currency", activeCurrency);
+      if (activeClientName) {
+        url.searchParams.set("client", activeClientName);
+      } else {
+        url.searchParams.delete("client");
+      }
+      if (waShareBtn.dataset.shareHash) {
+        url.hash = waShareBtn.dataset.shareHash;
+      }
+
+      let pkgLabel = document.title.split("—")[0].trim();
+      let pkgPrice = "";
+      if (card) {
+        pkgLabel = card.dataset.pkgTitle || pkgLabel;
+        const pEl =
+          card.querySelector("[data-pkg-price]") ||
+          card.querySelector("[data-inr][data-usd]");
+        if (pEl) {
+          pkgPrice =
+            activeCurrency === "usd" ? pEl.dataset.usd : pEl.dataset.inr;
+        }
+      }
+
+      const msgLines = [
+        `*GrowAutoAi — ${pkgLabel}*`,
+        pkgPrice ? `Estimated Price*: ${pkgPrice}` : "",
+        `View full package & download PDF:`,
+        url.toString()
+      ].filter(Boolean);
+
+      window.open(
+        `https://wa.me/?text=${encodeURIComponent(msgLines.join("\n"))}`,
+        "_blank",
+        "noopener"
       );
       return;
     }

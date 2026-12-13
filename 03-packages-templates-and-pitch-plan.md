@@ -99,7 +99,7 @@
 
 ## 7. Direct Field Proposal Rates & Weekly/Monthly Deliverables (From Sample PDFs)
 
-> **Agency Contact Signature:** Rajesh Kumar Rajpoot | `+91 8488075196` | `rajeshrshiv@gmail.com` | `https://growautoai.com/`
+> **Agency Contact Signature:** GrowAutoAi | `+91 7692885502` | `hello@growautoai.com` | `https://growautoai.com/`
 
 ### A. Social Media Optimization (SMO) — Weekly & Monthly Breakdown
 | Package | Price (INR) | Platforms | Posts / Week | Reels / Month | Stories & Reports |
